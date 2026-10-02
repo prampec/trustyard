@@ -32,8 +32,14 @@ cd "$BRUNO_DIR"
 mkdir -p "$GEN"
 rm -f "$GEN"/*.pem "$GEN"/*.der "$GEN"/*.csr "$GEN"/*.json 2>/dev/null || true
 
+# The serial differs per deployment, so derive it from the intermediate
+# certificate in work/ rather than trusting environments/sandbox.bru.
+INTERMEDIATE_SERIAL="$(python3 -c "import sys;print(int(sys.argv[1],16))" \
+  "$(openssl x509 -in "$REPO_ROOT/work/intermediate.pem" -noout -serial | cut -d= -f2)")"
+
 echo "==> Target: $BASE_URL (host: $HOST)"
 echo "==> CA trust anchor: $CACERT"
+echo "==> Intermediate serial: $INTERMEDIATE_SERIAL"
 
 echo "==> [0/4] Generating throwaway CSRs (document-signing x2, manager client)"
 openssl ecparam -name prime256v1 -genkey -noout -out "$GEN/leaf-good-key.pem"
@@ -61,6 +67,7 @@ bru run 01-health 02-ca-distribution 03-profiles 04-clients 05-certificates 08-t
   --env-var csrDocumentSigning="$CSR_DOC" \
   --env-var csrRevokeMe="$CSR_REVOKE" \
   --env-var csrManagerClient="$CSR_MGR" \
+  --env-var intermediateSerial="$INTERMEDIATE_SERIAL" \
   --cacert "$CACERT" \
   -o "$GEN/report-main.json" --format json
 
