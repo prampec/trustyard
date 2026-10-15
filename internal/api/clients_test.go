@@ -9,7 +9,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/testutil"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func TestIssueClientAssignsRoleAndGrantsAccess(t *testing.T) {

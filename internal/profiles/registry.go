@@ -12,8 +12,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // Registry is the runtime lookup source for certificate profiles: the

@@ -9,11 +9,11 @@ import (
 )
 
 // TestPluginManifestEnvMatchesServer guards the Claude Code plugin in
-// plugins/trustmate against drift: every environment variable it sets
-// must be one trustmate-mcp actually reads, or the setting would be
+// plugins/trustyard against drift: every environment variable it sets
+// must be one trustyard-mcp actually reads, or the setting would be
 // silently ignored.
 func TestPluginManifestEnvMatchesServer(t *testing.T) {
-	data, err := os.ReadFile(filepath.Join("..", "..", "plugins", "trustmate", ".claude-plugin", "plugin.json"))
+	data, err := os.ReadFile(filepath.Join("..", "..", "plugins", "trustyard", ".claude-plugin", "plugin.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,9 +27,9 @@ func TestPluginManifestEnvMatchesServer(t *testing.T) {
 	if err := json.Unmarshal(data, &manifest); err != nil {
 		t.Fatal(err)
 	}
-	server, ok := manifest.MCPServers["trustmate"]
-	if !ok || server.Command != "trustmate-mcp" {
-		t.Fatalf("mcpServers.trustmate = %+v", server)
+	server, ok := manifest.MCPServers["trustyard"]
+	if !ok || server.Command != "trustyard-mcp" {
+		t.Fatalf("mcpServers.trustyard = %+v", server)
 	}
 
 	var sources strings.Builder
@@ -42,7 +42,7 @@ func TestPluginManifestEnvMatchesServer(t *testing.T) {
 	}
 	for name, value := range server.Env {
 		if !strings.Contains(sources.String(), `"`+name+`"`) {
-			t.Errorf("plugin sets %s, which trustmate-mcp never reads", name)
+			t.Errorf("plugin sets %s, which trustyard-mcp never reads", name)
 		}
 		key := strings.TrimSuffix(strings.TrimPrefix(value, "${user_config."), "}")
 		if _, ok := manifest.UserConfig[key]; !ok {

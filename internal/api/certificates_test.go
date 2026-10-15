@@ -14,7 +14,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func genCSRPEM(t *testing.T, cn string) []byte {

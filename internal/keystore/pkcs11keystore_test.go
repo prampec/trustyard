@@ -6,8 +6,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/keystore/keystoretest"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/keystore/keystoretest"
 )
 
 // TestPKCS11KeyStoreContract runs the shared keystore.KeyStore
@@ -18,11 +18,11 @@ import (
 // pkcs11 job (see .github/workflows/ci.yml) installs and initializes a
 // SoftHSM2 token and sets these env vars.
 func TestPKCS11KeyStoreContract(t *testing.T) {
-	modulePath := os.Getenv("TRUSTMATE_PKCS11_TEST_MODULE_PATH")
-	tokenLabel := os.Getenv("TRUSTMATE_PKCS11_TEST_TOKEN_LABEL")
-	pin := os.Getenv("TRUSTMATE_PKCS11_TEST_PIN")
+	modulePath := os.Getenv("TRUSTYARD_PKCS11_TEST_MODULE_PATH")
+	tokenLabel := os.Getenv("TRUSTYARD_PKCS11_TEST_TOKEN_LABEL")
+	pin := os.Getenv("TRUSTYARD_PKCS11_TEST_PIN")
 	if modulePath == "" || tokenLabel == "" || pin == "" {
-		t.Skip("TRUSTMATE_PKCS11_TEST_MODULE_PATH/TOKEN_LABEL/PIN not set; skipping PKCS#11-backed test")
+		t.Skip("TRUSTYARD_PKCS11_TEST_MODULE_PATH/TOKEN_LABEL/PIN not set; skipping PKCS#11-backed test")
 	}
 
 	ks, err := keystore.NewPKCS11KeyStore(keystore.PKCS11Config{

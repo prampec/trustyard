@@ -21,8 +21,8 @@ import (
 	"github.com/digitorus/timestamp"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/prampec/trustmate/internal/cliclient"
-	"github.com/prampec/trustmate/internal/version"
+	"github.com/prampec/trustyard/internal/cliclient"
+	"github.com/prampec/trustyard/internal/version"
 )
 
 type toolset struct {
@@ -31,8 +31,8 @@ type toolset struct {
 }
 
 func newServer(t *toolset, readOnly bool) *mcp.Server {
-	s := mcp.NewServer(&mcp.Implementation{Name: "trustmate", Version: version.Version}, &mcp.ServerOptions{
-		Instructions: "Tools for operating a TrustMate certificate authority (certificate issuance, revocation, CRL, RFC 3161 timestamps). " +
+	s := mcp.NewServer(&mcp.Implementation{Name: "trustyard", Version: version.Version}, &mcp.ServerOptions{
+		Instructions: "Tools for operating a Trustyard certificate authority (certificate issuance, revocation, CRL, RFC 3161 timestamps). " +
 			"Certificate serials are decimal strings. Private keys for newly issued certificates are generated locally and only their file path is returned. " +
 			"Call preview_certificate before issue_certificate, and confirm with the user before any destructive tool. " +
 			"Admin-only tools fail with 403 when the configured client certificate has the manager role. " +
@@ -47,7 +47,7 @@ func newServer(t *toolset, readOnly bool) *mcp.Server {
 	addPrompts(s, readOnly)
 
 	mcp.AddTool(s, &mcp.Tool{Name: "get_health", Annotations: readOnlyTool,
-		Description: "Check TrustMate liveness and readiness; returns instance name and server version."}, t.getHealth)
+		Description: "Check Trustyard liveness and readiness; returns instance name and server version."}, t.getHealth)
 	mcp.AddTool(s, &mcp.Tool{Name: "list_profiles", Annotations: readOnlyTool,
 		Description: "List certificate profiles (name, key usages, validity, OCSP/CRL settings). Use a profile name with issue_certificate."}, t.listProfiles)
 	mcp.AddTool(s, &mcp.Tool{Name: "get_certificate", Annotations: readOnlyTool,
@@ -75,7 +75,7 @@ func newServer(t *toolset, readOnly bool) *mcp.Server {
 	mcp.AddTool(s, &mcp.Tool{Name: "revoke_certificate", Annotations: destructive,
 		Description: "Permanently revoke a certificate by decimal serial. Cannot be undone. Confirm with the user before calling."}, t.revokeCertificate)
 	mcp.AddTool(s, &mcp.Tool{Name: "issue_client_certificate", Annotations: destructive,
-		Description: "Issue an API client certificate with the admin or manager role, granting access to this TrustMate instance (admin role required). " +
+		Description: "Issue an API client certificate with the admin or manager role, granting access to this Trustyard instance (admin role required). " +
 			"Key and certificate are written locally like issue_certificate. Confirm with the user before calling."}, t.issueClientCertificate)
 	mcp.AddTool(s, &mcp.Tool{Name: "reload_profiles", Annotations: &mcp.ToolAnnotations{DestructiveHint: ptr(false), IdempotentHint: true, OpenWorldHint: ptr(false)},
 		Description: "Reload certificate profiles from the server's profile directory (admin role required)."}, t.reloadProfiles)

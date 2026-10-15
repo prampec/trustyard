@@ -6,7 +6,7 @@ import (
 	"fmt"
 )
 
-// BootstrapLockKey is the fixed pg_advisory_lock key cmd/trustmated uses
+// BootstrapLockKey is the fixed pg_advisory_lock key cmd/trustyardd uses
 // to serialize first-run CA bootstrap across replicas when
 // store.driver is postgres. internal/bootstrap.Run's "does a root cert
 // already exist" check-then-act is a classic race if two replicas start

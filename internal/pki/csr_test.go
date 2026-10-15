@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/profiles"
+	"github.com/prampec/trustyard/internal/profiles"
 )
 
 func genCSR(t *testing.T, cn string, dnsNames []string) ([]byte, *ecdsa.PrivateKey) {

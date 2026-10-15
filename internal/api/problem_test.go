@@ -12,7 +12,7 @@ import (
 
 	"github.com/digitorus/timestamp"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func decodeProblem(t *testing.T, rec *httptest.ResponseRecorder, wantType string) map[string]any {

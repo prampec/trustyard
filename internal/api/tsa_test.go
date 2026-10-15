@@ -47,7 +47,7 @@ func TestPostTSAGrantsSignedTokenChainingToIntermediate(t *testing.T) {
 
 	var tsaCert *x509.Certificate
 	for _, c := range ts.Certificates {
-		if c.Subject.CommonName == "TrustMate TSA" {
+		if c.Subject.CommonName == "Trustyard TSA" {
 			tsaCert = c
 		}
 	}

@@ -1,5 +1,5 @@
 #!/bin/sh
-# End-to-end runner for the TrustMate field-test Bruno collection.
+# End-to-end runner for the Trustyard field-test Bruno collection.
 #
 # Runs every folder that only needs static input in one pass, then derives
 # the OCSP fixtures that depend on certificates minted *during* that pass
@@ -44,15 +44,15 @@ echo "==> Intermediate serial: $INTERMEDIATE_SERIAL"
 echo "==> [0/4] Generating throwaway CSRs (document-signing x2, manager client)"
 openssl ecparam -name prime256v1 -genkey -noout -out "$GEN/leaf-good-key.pem"
 openssl req -new -key "$GEN/leaf-good-key.pem" \
-  -subj "/CN=fieldtest-signer-good/O=TrustMate Field Test" -out "$GEN/document-signing.csr"
+  -subj "/CN=fieldtest-signer-good/O=Trustyard Field Test" -out "$GEN/document-signing.csr"
 
 openssl ecparam -name prime256v1 -genkey -noout -out "$GEN/leaf-revoke-key.pem"
 openssl req -new -key "$GEN/leaf-revoke-key.pem" \
-  -subj "/CN=fieldtest-signer-revoke/O=TrustMate Field Test" -out "$GEN/revoke-me.csr"
+  -subj "/CN=fieldtest-signer-revoke/O=Trustyard Field Test" -out "$GEN/revoke-me.csr"
 
 openssl ecparam -name prime256v1 -genkey -noout -out "$GEN/manager-client-key.pem"
 openssl req -new -key "$GEN/manager-client-key.pem" \
-  -subj "/CN=fieldtest-manager-client/O=TrustMate Field Test" -out "$GEN/manager-client.csr"
+  -subj "/CN=fieldtest-manager-client/O=Trustyard Field Test" -out "$GEN/manager-client.csr"
 
 csr_json() { python3 -c "import json,sys;print(json.dumps(open(sys.argv[1]).read()))" "$1"; }
 CSR_DOC="$(csr_json "$GEN/document-signing.csr")"

@@ -14,7 +14,7 @@ import (
 // PKCS11KeyStore is a KeyStore backed by a PKCS#11 token -- a real HSM,
 // or a software module like SoftHSM2 for testing. It is only compiled
 // in when the "pkcs11" build tag is set (see
-// cmd/trustmated/keystore_pkcs11.go and Dockerfile.pkcs11): PKCS#11
+// cmd/trustyardd/keystore_pkcs11.go and Dockerfile.pkcs11): PKCS#11
 // requires cgo and dlopen-ing a vendor .so at runtime, which the
 // project's default CGO_ENABLED=0 scratch build can't do. See
 // docs/design.md's Phase 5 roadmap entry.

@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "name": "TrustMate Field Test",
+  "name": "Trustyard Field Test",
   "type": "collection",
   "ignore": ["node_modules", ".git", "generated"],
   "clientCertificates": {

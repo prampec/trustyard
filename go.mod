@@ -1,4 +1,4 @@
-module github.com/prampec/trustmate
+module github.com/prampec/trustyard
 
 go 1.26.4
 

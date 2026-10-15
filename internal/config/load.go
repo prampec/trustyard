@@ -44,31 +44,31 @@ func LoadFromEnv(path string) (Config, error) {
 	return cfg, nil
 }
 
-// ApplyEnvOverrides overlays recognized TRUSTMATE_* environment variables
+// ApplyEnvOverrides overlays recognized TRUSTYARD_* environment variables
 // onto cfg, taking precedence over whatever Defaults()/Load() produced.
 // The keystore passphrase (KEK) is deliberately NOT handled here -- see
 // keystore.LoadKEK -- so it never passes through this struct.
 func ApplyEnvOverrides(cfg *Config) {
-	strVar(&cfg.InstanceName, "TRUSTMATE_INSTANCE_NAME")
-	strVar(&cfg.Server.ListenAddr, "TRUSTMATE_LISTEN_ADDR")
-	strSliceVar(&cfg.Server.TLSSANs, "TRUSTMATE_TLS_SANS")
-	strVar(&cfg.Server.PublicBaseURL, "TRUSTMATE_PUBLIC_BASE_URL")
-	strVar(&cfg.Log.Level, "TRUSTMATE_LOG_LEVEL")
-	boolVar(&cfg.Modules.Revocation, "TRUSTMATE_ENABLE_REVOCATION")
-	boolVar(&cfg.Modules.TSA, "TRUSTMATE_ENABLE_TSA")
-	boolVar(&cfg.Modules.ACME, "TRUSTMATE_ENABLE_ACME")
-	boolVar(&cfg.Modules.Discovery, "TRUSTMATE_ENABLE_DISCOVERY")
-	strVar(&cfg.Store.Driver, "TRUSTMATE_STORE_DRIVER")
-	strVar(&cfg.Store.DSN, "TRUSTMATE_STORE_DSN")
-	strVar(&cfg.Keystore.Driver, "TRUSTMATE_KEYSTORE_DRIVER")
-	strVar(&cfg.Keystore.Dir, "TRUSTMATE_KEYSTORE_DIR")
-	strVar(&cfg.Keystore.Vault.Address, "TRUSTMATE_VAULT_ADDR")
-	strVar(&cfg.Keystore.Vault.TransitMount, "TRUSTMATE_VAULT_TRANSIT_MOUNT")
-	strVar(&cfg.Keystore.PKCS11.ModulePath, "TRUSTMATE_PKCS11_MODULE_PATH")
-	strVar(&cfg.Keystore.PKCS11.TokenLabel, "TRUSTMATE_PKCS11_TOKEN_LABEL")
-	intPtrVar(&cfg.Keystore.PKCS11.SlotNumber, "TRUSTMATE_PKCS11_SLOT_NUMBER")
-	strVar(&cfg.Bootstrap.OutputDir, "TRUSTMATE_BOOTSTRAP_OUTPUT_DIR")
-	strVar(&cfg.Profiles.Dir, "TRUSTMATE_PROFILES_DIR")
+	strVar(&cfg.InstanceName, "TRUSTYARD_INSTANCE_NAME")
+	strVar(&cfg.Server.ListenAddr, "TRUSTYARD_LISTEN_ADDR")
+	strSliceVar(&cfg.Server.TLSSANs, "TRUSTYARD_TLS_SANS")
+	strVar(&cfg.Server.PublicBaseURL, "TRUSTYARD_PUBLIC_BASE_URL")
+	strVar(&cfg.Log.Level, "TRUSTYARD_LOG_LEVEL")
+	boolVar(&cfg.Modules.Revocation, "TRUSTYARD_ENABLE_REVOCATION")
+	boolVar(&cfg.Modules.TSA, "TRUSTYARD_ENABLE_TSA")
+	boolVar(&cfg.Modules.ACME, "TRUSTYARD_ENABLE_ACME")
+	boolVar(&cfg.Modules.Discovery, "TRUSTYARD_ENABLE_DISCOVERY")
+	strVar(&cfg.Store.Driver, "TRUSTYARD_STORE_DRIVER")
+	strVar(&cfg.Store.DSN, "TRUSTYARD_STORE_DSN")
+	strVar(&cfg.Keystore.Driver, "TRUSTYARD_KEYSTORE_DRIVER")
+	strVar(&cfg.Keystore.Dir, "TRUSTYARD_KEYSTORE_DIR")
+	strVar(&cfg.Keystore.Vault.Address, "TRUSTYARD_VAULT_ADDR")
+	strVar(&cfg.Keystore.Vault.TransitMount, "TRUSTYARD_VAULT_TRANSIT_MOUNT")
+	strVar(&cfg.Keystore.PKCS11.ModulePath, "TRUSTYARD_PKCS11_MODULE_PATH")
+	strVar(&cfg.Keystore.PKCS11.TokenLabel, "TRUSTYARD_PKCS11_TOKEN_LABEL")
+	intPtrVar(&cfg.Keystore.PKCS11.SlotNumber, "TRUSTYARD_PKCS11_SLOT_NUMBER")
+	strVar(&cfg.Bootstrap.OutputDir, "TRUSTYARD_BOOTSTRAP_OUTPUT_DIR")
+	strVar(&cfg.Profiles.Dir, "TRUSTYARD_PROFILES_DIR")
 }
 
 func validate(cfg *Config) error {

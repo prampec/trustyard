@@ -1,15 +1,15 @@
 {
-  "name": "trustmate",
-  "description": "Claude Code plugins for operating a TrustMate certificate authority",
+  "name": "trustyard",
+  "description": "Claude Code plugins for operating a Trustyard certificate authority",
   "owner": {
     "name": "prampec",
     "url": "https://github.com/prampec"
   },
   "plugins": [
     {
-      "name": "trustmate",
-      "source": "./plugins/trustmate",
-      "description": "Issue, inspect and revoke certificates and request timestamps from a TrustMate CA, through the trustmate-mcp server and a skill that knows the workflows",
+      "name": "trustyard",
+      "source": "./plugins/trustyard",
+      "description": "Issue, inspect and revoke certificates and request timestamps from a Trustyard CA, through the trustyard-mcp server and a skill that knows the workflows",
       "category": "security",
       "tags": ["pki", "certificates", "x509", "ca", "mcp"]
     }

@@ -8,7 +8,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const certificateURIPrefix = "trustmate://certificates/"
+const certificateURIPrefix = "trustyard://certificates/"
 
 // addResources exposes read-only server state as MCP resources, so a
 // client can attach it as context without the model spending a tool call.
@@ -26,14 +26,14 @@ func (t *toolset) addResources(s *mcp.Server) {
 	add := func(uri, name, mimeType, path, description string) {
 		s.AddResource(&mcp.Resource{URI: uri, Name: name, MIMEType: mimeType, Description: description}, raw(uri, mimeType, path))
 	}
-	add("trustmate://ca/root.pem", "root-ca", "application/x-pem-file", "/v1/ca/root.pem",
+	add("trustyard://ca/root.pem", "root-ca", "application/x-pem-file", "/v1/ca/root.pem",
 		"Root CA certificate (PEM): the trust anchor for everything this CA issues.")
-	add("trustmate://ca/intermediate.pem", "intermediate-ca", "application/x-pem-file", "/v1/ca/intermediate.pem",
+	add("trustyard://ca/intermediate.pem", "intermediate-ca", "application/x-pem-file", "/v1/ca/intermediate.pem",
 		"Intermediate CA certificate (PEM): the direct issuer of all leaf certificates.")
-	add("trustmate://profiles", "profiles", "application/json", "/v1/profiles",
+	add("trustyard://profiles", "profiles", "application/json", "/v1/profiles",
 		"Certificate profiles available for issuance (manager role).")
-	add("trustmate://openapi.yaml", "openapi", "application/yaml", "/v1/openapi.yaml",
-		"OpenAPI description of the TrustMate REST API, including required roles and the error catalogue. Absent when the server's discovery module is off.")
+	add("trustyard://openapi.yaml", "openapi", "application/yaml", "/v1/openapi.yaml",
+		"OpenAPI description of the Trustyard REST API, including required roles and the error catalogue. Absent when the server's discovery module is off.")
 
 	s.AddResourceTemplate(&mcp.ResourceTemplate{
 		URITemplate: certificateURIPrefix + "{serial}",
@@ -68,7 +68,7 @@ func addPrompts(s *mcp.Server, readOnly bool) {
 		if err := checkSerial(serial); err != nil {
 			return "", err
 		}
-		return fmt.Sprintf(`Report the status of TrustMate certificate %s.
+		return fmt.Sprintf(`Report the status of Trustyard certificate %s.
 
 1. Call get_certificate with serial %s.
 2. Report its subject, profile, validity window and how many days remain, and whether it is revoked (with reason and time).
@@ -95,7 +95,7 @@ func addPrompts(s *mcp.Server, readOnly bool) {
 		if purpose == "" {
 			purpose = "not stated; ask the user if the profile choice is ambiguous"
 		}
-		return fmt.Sprintf(`Issue a TrustMate certificate for common name %q. Purpose: %s.
+		return fmt.Sprintf(`Issue a Trustyard certificate for common name %q. Purpose: %s.
 
 1. Call list_profiles and pick the profile whose key usages fit the purpose. If none fits clearly, ask the user.
 2. Call preview_certificate with that profile and common_name (add dns_names when the name is a hostname). Show the user the subject, validity, key usages and URLs.
@@ -119,7 +119,7 @@ func addPrompts(s *mcp.Server, readOnly bool) {
 		if reason == "" {
 			reason = "not given; ask the user, defaulting to unspecified"
 		}
-		return fmt.Sprintf(`Revoke TrustMate certificate %s. Reason: %s.
+		return fmt.Sprintf(`Revoke Trustyard certificate %s. Reason: %s.
 
 1. Call get_certificate with serial %s and show the user its subject, profile and validity. Stop if it is already revoked.
 2. Warn that revocation is permanent, and that revoking an API client certificate also cuts off that client's access. Ask the user to confirm. Do not revoke without confirmation.

@@ -35,7 +35,7 @@ func handleLLMsTxt(deps Deps) http.HandlerFunc {
 	var buf bytes.Buffer
 	instance := deps.InstanceName
 	if instance == "" {
-		instance = "TrustMate"
+		instance = "Trustyard"
 	}
 	if err := llmsTxt.Execute(&buf, map[string]any{
 		"InstanceName": instance,

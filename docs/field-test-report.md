@@ -1,4 +1,4 @@
-# TrustMate Field Test Report
+# Trustyard Field Test Report
 
 - **Target**: `https://test.me:8182` (sandbox instance)
 - **Date**: 2026-09-15
@@ -11,14 +11,14 @@
 - **Hostname note**: the sandbox this report was actually generated against is reachable on a
   different name/port than the one used throughout this document. Every command, URL, and
   extension value below has `test.me:8182` substituted in place of the real address, matching
-  this repo's existing convention (`compose.yml`'s `TRUSTMATE_TLS_SANS`/`TRUSTMATE_PUBLIC_BASE_URL`
+  this repo's existing convention (`compose.yml`'s `TRUSTYARD_TLS_SANS`/`TRUSTYARD_PUBLIC_BASE_URL`
   default to `test.me`/`test.me:8182`) and the prior field test's target. Nothing else about the
   output is altered.
 - **Version note**: `GET /healthz` and `GET /readyz` returned plain-text bodies (`ok` / `ready`),
   not the `{"status":"...","instance":"..."}` JSON `internal/api/router.go` produces as of the
-  current `main` tip, and `GET /metrics` carries no `trustmate_instance_info` gauge. Both are
+  current `main` tip, and `GET /metrics` carries no `trustyard_instance_info` gauge. Both are
   introduced by the most recent commit on `main` (`8e0ec41`, which despite its "Review README.md"
-  message also adds `TRUSTMATE_INSTANCE_NAME` support). Everything else tested below — Phase 3
+  message also adds `TRUSTYARD_INSTANCE_NAME` support). Everything else tested below — Phase 3
   auth/RBAC/audit/clients and Phase 5 ACME routes/module toggle — is present and working, so the
   sandbox is running a build at or immediately after `3d383cd` ("Implement Phase 5"), one commit
   behind `main`. Worth confirming the sandbox gets rebuilt before relying on the instance-name
@@ -41,15 +41,15 @@ for real. After the run below (issuance, revocation, OCSP, TSA, both valid and e
 requests), the counters reflect exactly the requests this report made:
 
 ```
-trustmate_certificates_issued_total{profile="default"} 2
-trustmate_certificates_issued_total{profile="document-signing"} 5
-trustmate_certificates_issued_total{profile="tsa"} 2
-trustmate_certificates_revoked_total 2
-trustmate_ocsp_requests_total{status="bad_request"} 4
-trustmate_ocsp_requests_total{status="ok"} 8
-trustmate_tsa_requests_total{status="bad_request"} 7
-trustmate_tsa_requests_total{status="ok"} 9
-trustmate_store_up 1
+trustyard_certificates_issued_total{profile="default"} 2
+trustyard_certificates_issued_total{profile="document-signing"} 5
+trustyard_certificates_issued_total{profile="tsa"} 2
+trustyard_certificates_revoked_total 2
+trustyard_ocsp_requests_total{status="bad_request"} 4
+trustyard_ocsp_requests_total{status="ok"} 8
+trustyard_tsa_requests_total{status="bad_request"} 7
+trustyard_tsa_requests_total{status="ok"} 9
+trustyard_store_up 1
 ```
 
 (`profile="default"` counts the two `client-auth` certs minted via `POST /v1/clients` in §6 —
@@ -128,7 +128,7 @@ curl -sk --cert admin.pem --key admin-key.pem https://test.me:8182/v1/profiles  
 curl -sk -X POST --cert admin.pem --key admin-key.pem https://test.me:8182/v1/profiles/reload
 ```
 → `200 {"profiles":["default","document-signing","server-tls","tsa"]}` (admin-only;
-`TRUSTMATE_PROFILES_DIR` isn't set on this sandbox, so the built-ins are all that come back) and
+`TRUSTYARD_PROFILES_DIR` isn't set on this sandbox, so the built-ins are all that come back) and
 appends a `profiles-reload` audit entry (see §7).
 
 Bruno coverage: [`03-profiles/`](bruno/03-profiles/) (2 requests).
@@ -212,8 +212,8 @@ curl -sk --cert admin.pem --key admin-key.pem https://test.me:8182/v1/clients
 → `200`, lists every client cert with its role, subject, and expiry:
 ```json
 [{"serial":"172156355984668048271413993426781244319475125149","role":"admin",
-  "subject":"CN=TrustMate Admin Access","not_after":"2027-09-15T08:39:06Z"},
- {"serial":"...","role":"manager","subject":"CN=fieldtest-manager-client,O=TrustMate Field Test",
+  "subject":"CN=Trustyard Admin Access","not_after":"2027-09-15T08:39:06Z"},
+ {"serial":"...","role":"manager","subject":"CN=fieldtest-manager-client,O=Trustyard Field Test",
   "not_after":"2027-09-15T09:14:11Z"}]
 ```
 
@@ -279,7 +279,7 @@ Three scenarios, all built and verified with `openssl ocsp`:
 
 | Serial | Status | Notes |
 |---|---|---|
-| Issued, never revoked | `good` | `Responder Id: CN=TrustMate Intermediate CA`, signature verified OK |
+| Issued, never revoked | `good` | `Responder Id: CN=Trustyard Intermediate CA`, signature verified OK |
 | Issued, then revoked (§5.4) | **`revoked`**, `Revocation Time: Sep 15 09:12:33 2026 GMT` | **New** — unreachable in the prior report since nothing could be revoked yet |
 | Never issued (fabricated serial) | `unknown` | Same as before — correct RFC 6960 behavior, distinct from `revoked` |
 
@@ -326,7 +326,7 @@ Bruno coverage: [`08-tsa/`](bruno/08-tsa/) (8 requests, including rotation).
 
 ## 10. ACME enrollment (new, present but disabled on this sandbox)
 
-`TRUSTMATE_ENABLE_ACME=false` on this deployment, so every `/v1/acme/*` route currently returns
+`TRUSTYARD_ENABLE_ACME=false` on this deployment, so every `/v1/acme/*` route currently returns
 Go's plain-text `404 page not found` (the module's routes are never registered — see
 `internal/api/router.go`'s `if deps.ModuleConfig.EnableACME` guard) rather than the app's JSON
 error envelope:
@@ -339,7 +339,7 @@ curl -sk -X POST --cert admin.pem --key admin-key.pem \
 → both `404`. Not a bug — expected given the module toggle — but it means this report can't
 exercise the enrollment flow described in README.md's "ACME enrollment" section (EAB-token issue
 → `new-account` → `new-order` → `finalize` → certificate download) on this particular sandbox.
-Re-running `docs/bruno/09-acme/` against a deployment with `TRUSTMATE_ENABLE_ACME=true` would get
+Re-running `docs/bruno/09-acme/` against a deployment with `TRUSTYARD_ENABLE_ACME=true` would get
 past the directory/EAB requests, but the full JWS-signed enrollment flow needs RFC 8555 request
 signing that's out of scope for a static Bruno request body — worth a follow-up with a real ACME
 client (`certbot`, `acme.sh`, or `lego`) against an ACME-enabled instance, not this report.
@@ -368,11 +368,11 @@ Unchanged from the prior report: plain HTTP to the HTTPS port still gets Go's
 4. **New: real audit trail and `/metrics`.** Both were placeholders in the prior report; both now
    carry real, queryable data (§1, §7).
 5. **New, minor: sandbox is one commit behind `main`.** `/healthz`/`/readyz` return plain text and
-   `/metrics` has no `trustmate_instance_info` gauge, both introduced in the tip commit
+   `/metrics` has no `trustyard_instance_info` gauge, both introduced in the tip commit
    (`8e0ec41`). Everything else tested (Phase 3 + Phase 5 surface) is present, so the gap is one
    commit, not a stale major version — see the Version note at the top.
 6. **Unchanged: TLS SAN is single-hostname only.** Still needed `curl -k` throughout; make sure
-   `TRUSTMATE_TLS_SANS` covers every hostname a verifying client will actually use.
+   `TRUSTYARD_TLS_SANS` covers every hostname a verifying client will actually use.
 7. **Unchanged, minor: no TSA-cert-only download endpoint.** Still only reachable via `certReq`
    on a timestamp query; unaffected by rotation (§9.1) — a verifier that cached the *previous*
    TSA cert by serial can still fetch it via `GET /v1/certificates/{serial}`, just not via `/v1/ca/*`.

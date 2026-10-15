@@ -14,7 +14,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // SQLiteStore implements store.Store.

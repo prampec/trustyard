@@ -1,4 +1,4 @@
-// Command trustmated is the TrustMate service entrypoint: a self-contained
+// Command trustyardd is the Trustyard service entrypoint: a self-contained
 // CA + OCSP/CRL + RFC 3161 TSA REST service. See docs/design.md for the
 // full design.
 package main
@@ -14,19 +14,19 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/prampec/trustmate/internal/api"
-	"github.com/prampec/trustmate/internal/bootstrap"
-	"github.com/prampec/trustmate/internal/config"
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/observability"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/revocation"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/postgres"
-	"github.com/prampec/trustmate/internal/store/sqlite"
-	"github.com/prampec/trustmate/internal/tsa"
-	"github.com/prampec/trustmate/internal/version"
+	"github.com/prampec/trustyard/internal/api"
+	"github.com/prampec/trustyard/internal/bootstrap"
+	"github.com/prampec/trustyard/internal/config"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/observability"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/revocation"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/postgres"
+	"github.com/prampec/trustyard/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/tsa"
+	"github.com/prampec/trustyard/internal/version"
 )
 
 // openStore constructs the store.Store backend named by cfg.Driver.
@@ -85,18 +85,18 @@ func runBootstrap(ctx context.Context, logger *slog.Logger, cfg config.Config, d
 
 func main() {
 	if len(os.Args) > 1 && (os.Args[1] == "--version" || os.Args[1] == "-version") {
-		os.Stdout.WriteString("trustmated " + version.Version + "\n")
+		os.Stdout.WriteString("trustyardd " + version.Version + "\n")
 		return
 	}
 
-	cfg, err := config.LoadFromEnv(os.Getenv("TRUSTMATE_CONFIG_FILE"))
+	cfg, err := config.LoadFromEnv(os.Getenv("TRUSTYARD_CONFIG_FILE"))
 	if err != nil {
-		os.Stderr.WriteString("trustmate: loading config: " + err.Error() + "\n")
+		os.Stderr.WriteString("trustyard: loading config: " + err.Error() + "\n")
 		os.Exit(1)
 	}
 
 	logger := observability.NewLogger(os.Stdout, cfg.Log.Level)
-	logger.Info("trustmate starting", "instance", cfg.InstanceName)
+	logger.Info("trustyard starting", "instance", cfg.InstanceName)
 
 	// openStore and openKeyStore are independent I/O (a store connection
 	// plus migrations vs. a Vault/PKCS11/file keystore open, each

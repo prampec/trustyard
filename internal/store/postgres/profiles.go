@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 type profileRepository struct {

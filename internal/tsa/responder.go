@@ -15,7 +15,7 @@ import (
 
 	"github.com/digitorus/timestamp"
 
-	"github.com/prampec/trustmate/internal/pki"
+	"github.com/prampec/trustyard/internal/pki"
 )
 
 // ErrMalformedRequest is returned by Respond when rawRequest itself could
@@ -33,9 +33,9 @@ var ErrMalformedRequest = errors.New("tsa: malformed timestamp request")
 // this is not treated as a gap worth working around.
 var ErrUnsupportedRequest = errors.New("tsa: unsupported timestamp request")
 
-// PolicyOID identifies TrustMate's timestamping policy in issued tokens'
+// PolicyOID identifies Trustyard's timestamping policy in issued tokens'
 // TSTInfo.policy field, which RFC 3161 section 2.4.2 requires to be
-// present. TrustMate has no IANA-registered private enterprise number, so
+// present. Trustyard has no IANA-registered private enterprise number, so
 // this is a private/placeholder OID (the same class of placeholder
 // freetsa.org's public test TSA uses) -- replace it with a registered
 // policy OID before any production PKI use.

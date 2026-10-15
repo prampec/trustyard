@@ -125,7 +125,7 @@ type AuditRepository interface {
 
 // ACMEEABTokenRecord is an admin-issued, single-use External Account
 // Binding credential (RFC 8555 section 7.3.4) -- see docs/design.md's
-// Phase 5 roadmap entry. TrustMate uses EAB, not http-01/dns-01 domain
+// Phase 5 roadmap entry. Trustyard uses EAB, not http-01/dns-01 domain
 // challenges, as its ACME authorization mechanism: an admin already
 // vouches for the requester out-of-band (the same trust boundary as
 // today's POST /v1/clients), and ACME automates the mechanics of
@@ -158,7 +158,7 @@ type ACMEOrderStatus string
 const (
 	// ACMEOrderStatusReady means authorized (EAB already satisfied
 	// authorization -- see ACMEOrderRecord's doc comment) and awaiting
-	// finalize. TrustMate's orders skip RFC 8555's "pending" status:
+	// finalize. Trustyard's orders skip RFC 8555's "pending" status:
 	// there's no separate challenge/authorization step the way
 	// http-01/dns-01 requires, so an order is "ready" the instant it's
 	// created.

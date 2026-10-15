@@ -2,8 +2,8 @@ name: Release
 
 # Triggered by pushing a semver tag, e.g.:
 #   git tag v0.1.0 && git push origin v0.1.0
-# Builds cross-platform binaries for trustmated/trustmate-admin/
-# trustmate-management/trustmate-mcp, builds & pushes both Docker image variants to
+# Builds cross-platform binaries for trustyardd/trustyard-admin/
+# trustyard-management/trustyard-mcp, builds & pushes both Docker image variants to
 # GHCR, and publishes a GitHub Release with the binaries attached.
 
 on:
@@ -46,13 +46,13 @@ jobs:
         run: |
           set -eu
           version="${GITHUB_REF_NAME}"
-          out="trustmate_${version}_${GOOS}_${GOARCH}"
+          out="trustyard_${version}_${GOOS}_${GOARCH}"
           ext=""
           if [ "$GOOS" = windows ]; then ext=".exe"; fi
           mkdir -p "$out"
-          for cmd in trustmated trustmate-admin trustmate-management trustmate-mcp; do
+          for cmd in trustyardd trustyard-admin trustyard-management trustyard-mcp; do
             go build -trimpath \
-              -ldflags="-s -w -X github.com/prampec/trustmate/internal/version.Version=${version}" \
+              -ldflags="-s -w -X github.com/prampec/trustyard/internal/version.Version=${version}" \
               -o "$out/${cmd}${ext}" "./cmd/${cmd}"
           done
           # zip is the archive format Windows users and tooling expect.
@@ -63,10 +63,10 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: trustmate_${{ matrix.goos }}_${{ matrix.goarch }}
+          name: trustyard_${{ matrix.goos }}_${{ matrix.goarch }}
           path: |
-            trustmate_*.tar.gz
-            trustmate_*.zip
+            trustyard_*.tar.gz
+            trustyard_*.zip
           retention-days: 1
 
   docker:
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
-          pattern: trustmate_*
+          pattern: trustyard_*
           merge-multiple: true
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

@@ -16,7 +16,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/keystore"
+	"github.com/prampec/trustyard/internal/keystore"
 )
 
 // Run executes the full contract suite against ks, deriving a distinct,

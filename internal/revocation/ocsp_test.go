@@ -15,10 +15,10 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/sqlite"
 )
 
 func testLeaf(t *testing.T, issuer pki.Issuer, cn string) *x509.Certificate {
@@ -39,7 +39,7 @@ func testLeaf(t *testing.T, issuer pki.Issuer, cn string) *x509.Certificate {
 func TestOCSPResponderGoodAndUnknown(t *testing.T) {
 	issuer := testIssuer(t)
 
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}
@@ -111,7 +111,7 @@ func TestOCSPResponderGoodAndUnknown(t *testing.T) {
 func TestOCSPResponderRevoked(t *testing.T) {
 	issuer := testIssuer(t)
 
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}
@@ -174,7 +174,7 @@ func TestOCSPResponderRevoked(t *testing.T) {
 // internal/bootstrap/bootstrap.go's generateIntermediate.
 func TestOCSPResponderSignsPerIssuer(t *testing.T) {
 	root, inter := testRootAndIntermediateIssuers(t)
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}
@@ -284,7 +284,7 @@ func TestOCSPResponderSignsPerIssuer(t *testing.T) {
 func TestOCSPResponderUnauthorizedForUnknownIssuer(t *testing.T) {
 	issuer := testIssuer(t)
 	foreign := testIssuer(t)
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}
@@ -308,7 +308,7 @@ func TestOCSPResponderUnauthorizedForUnknownIssuer(t *testing.T) {
 
 func TestOCSPResponderRejectsMalformedRequest(t *testing.T) {
 	issuer := testIssuer(t)
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}

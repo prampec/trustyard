@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/config"
+	"github.com/prampec/trustyard/internal/config"
 )
 
 func TestLoadServerTLSConfigAllowsOptionalVerifiedClientCerts(t *testing.T) {

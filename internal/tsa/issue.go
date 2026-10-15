@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // IdentityParams carries the profile-independent parameters needed to

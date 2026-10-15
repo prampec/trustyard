@@ -9,7 +9,7 @@ import (
 // service or its docs are hosted; RFC 9457 allows non-dereferenceable
 // type URIs. The catalogue is the Problem schema in openapi.yaml, kept in
 // sync by TestOpenAPIProblemTypesMatchCatalogue.
-const problemTypePrefix = "urn:trustmate:problem:"
+const problemTypePrefix = "urn:trustyard:problem:"
 
 // problemType is one entry of the fixed error catalogue. Clients branch on
 // the type URI, so a slug must never change meaning once released; add a

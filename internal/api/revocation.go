@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/prampec/trustmate/internal/revocation"
+	"github.com/prampec/trustyard/internal/revocation"
 )
 
 // maxOCSPRequestBytes bounds how much of an OCSP request body we read --

@@ -8,7 +8,7 @@ import (
 )
 
 // TestWithAdvisoryLockSerializes checks the actual property
-// cmd/trustmated's bootstrap wrapping depends on: two concurrent
+// cmd/trustyardd's bootstrap wrapping depends on: two concurrent
 // WithAdvisoryLock calls on the same key never run fn at the same time.
 func TestWithAdvisoryLockSerializes(t *testing.T) {
 	db := openTest(t)

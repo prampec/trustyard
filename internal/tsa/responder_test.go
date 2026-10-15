@@ -17,8 +17,8 @@ import (
 
 	"github.com/digitorus/timestamp"
 
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
 )
 
 // testChain builds a real root -> intermediate -> TSA leaf chain (mirrors

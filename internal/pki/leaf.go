@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/prampec/trustmate/internal/profiles"
+	"github.com/prampec/trustyard/internal/profiles"
 )
 
 // IssueLeaf issues a leaf certificate against profile, signed by issuer.

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func TestRequireRoleNoCertificate(t *testing.T) {

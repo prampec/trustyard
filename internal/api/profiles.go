@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 type profileResponse struct {
@@ -97,7 +97,7 @@ type reloadProfilesResponse struct {
 	Profiles []string `json:"profiles"`
 }
 
-// handleReloadProfiles re-scans TRUSTMATE_PROFILES_DIR without a restart.
+// handleReloadProfiles re-scans TRUSTYARD_PROFILES_DIR without a restart.
 // Requires admin role -- this alters what a manager can subsequently
 // issue, which is configuration, not certificate operations.
 func handleReloadProfiles(deps Deps) http.HandlerFunc {

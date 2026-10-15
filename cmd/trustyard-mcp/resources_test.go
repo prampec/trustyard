@@ -31,7 +31,7 @@ func TestResourcesAreListed(t *testing.T) {
 	for _, r := range res.Resources {
 		uris = append(uris, r.URI)
 	}
-	for _, want := range []string{"trustmate://ca/root.pem", "trustmate://ca/intermediate.pem", "trustmate://profiles", "trustmate://openapi.yaml"} {
+	for _, want := range []string{"trustyard://ca/root.pem", "trustyard://ca/intermediate.pem", "trustyard://profiles", "trustyard://openapi.yaml"} {
 		if !slices.Contains(uris, want) {
 			t.Errorf("resources %v missing %s", uris, want)
 		}
@@ -41,7 +41,7 @@ func TestResourcesAreListed(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tmpls.ResourceTemplates) != 1 || tmpls.ResourceTemplates[0].URITemplate != "trustmate://certificates/{serial}" {
+	if len(tmpls.ResourceTemplates) != 1 || tmpls.ResourceTemplates[0].URITemplate != "trustyard://certificates/{serial}" {
 		t.Errorf("resource templates = %+v", tmpls.ResourceTemplates)
 	}
 }
@@ -49,7 +49,7 @@ func TestResourcesAreListed(t *testing.T) {
 func TestReadResources(t *testing.T) {
 	h := newHarness(t, true)
 
-	text, err := h.readResource(t, "trustmate://ca/intermediate.pem")
+	text, err := h.readResource(t, "trustyard://ca/intermediate.pem")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -57,7 +57,7 @@ func TestReadResources(t *testing.T) {
 		t.Errorf("intermediate.pem resource = %q", text)
 	}
 
-	text, err = h.readResource(t, "trustmate://certificates/42")
+	text, err = h.readResource(t, "trustyard://certificates/42")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,10 +65,10 @@ func TestReadResources(t *testing.T) {
 		t.Errorf("certificate resource = %q (server path %q)", text, h.fake.lastPath)
 	}
 
-	if _, err := h.readResource(t, "trustmate://certificates/..%2Faudit"); err == nil {
+	if _, err := h.readResource(t, "trustyard://certificates/..%2Faudit"); err == nil {
 		t.Error("non-decimal serial was accepted")
 	}
-	if _, err := h.readResource(t, "trustmate://ca/root.pem"); err == nil {
+	if _, err := h.readResource(t, "trustyard://ca/root.pem"); err == nil {
 		t.Error("expected the fake CA's missing root.pem to surface as an error")
 	}
 }

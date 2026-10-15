@@ -100,9 +100,9 @@ func loadSecret(fileEnvVar, literalEnvVar, label string) (string, error) {
 }
 
 // LoadKEK resolves the keystore's key-encryption passphrase from
-// TRUSTMATE_KEK_FILE or TRUSTMATE_KEK -- see loadSecret.
+// TRUSTYARD_KEK_FILE or TRUSTYARD_KEK -- see loadSecret.
 func LoadKEK() ([]byte, error) {
-	secret, err := loadSecret("TRUSTMATE_KEK_FILE", "TRUSTMATE_KEK", "keystore encryption passphrase")
+	secret, err := loadSecret("TRUSTYARD_KEK_FILE", "TRUSTYARD_KEK", "keystore encryption passphrase")
 	if err != nil {
 		return nil, err
 	}
@@ -110,12 +110,12 @@ func LoadKEK() ([]byte, error) {
 }
 
 // LoadPKCS11PIN resolves the PKCS#11 token's user PIN from
-// TRUSTMATE_PKCS11_PIN_FILE or TRUSTMATE_PKCS11_PIN -- see loadSecret.
+// TRUSTYARD_PKCS11_PIN_FILE or TRUSTYARD_PKCS11_PIN -- see loadSecret.
 // Declared here rather than in pkcs11keystore.go so it's available even
 // in a default (non-pkcs11) build -- a deployment misconfigured to
 // select the pkcs11 driver on a binary that wasn't built with it should
 // fail with a clear "not compiled in" error, not a missing-PIN error
 // that suggests the PIN itself is the problem.
 func LoadPKCS11PIN() (string, error) {
-	return loadSecret("TRUSTMATE_PKCS11_PIN_FILE", "TRUSTMATE_PKCS11_PIN", "PKCS#11 token PIN")
+	return loadSecret("TRUSTYARD_PKCS11_PIN_FILE", "TRUSTYARD_PKCS11_PIN", "PKCS#11 token PIN")
 }

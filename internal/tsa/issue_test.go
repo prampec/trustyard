@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/sqlite"
 )
 
 func testInterIssuer(t *testing.T) pki.Issuer {
@@ -71,7 +71,7 @@ func TestIssueIdentityChainsAndPersists(t *testing.T) {
 	ctx := context.Background()
 	inter := testInterIssuer(t)
 
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}
@@ -126,7 +126,7 @@ func TestIssueIdentityRefusesToOverwriteExistingRef(t *testing.T) {
 	ctx := context.Background()
 	inter := testInterIssuer(t)
 
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}

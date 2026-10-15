@@ -18,10 +18,10 @@ import (
 
 // VaultKeyStore is a KeyStore backed by HashiCorp Vault's Transit secrets
 // engine: key material never leaves Vault, and every Sign call is a
-// network round trip to transit/sign/<ref>. This is TrustMate's KMS
+// network round trip to transit/sign/<ref>. This is Trustyard's KMS
 // keystore option (docs/design.md's Phase 5 roadmap entry), chosen over
 // a single-cloud KMS because Vault is self-hostable and matches
-// TrustMate's "no dependency on another product" positioning.
+// Trustyard's "no dependency on another product" positioning.
 //
 // The client is hand-rolled against Vault's plain REST API rather than
 // pulling in hashicorp/vault/api -- that SDK drags in ~15 transitive
@@ -72,10 +72,10 @@ func NewVaultKeyStore(cfg VaultConfig, token string) (*VaultKeyStore, error) {
 }
 
 // LoadVaultToken resolves the Vault auth token from
-// TRUSTMATE_VAULT_TOKEN_FILE or TRUSTMATE_VAULT_TOKEN -- see
+// TRUSTYARD_VAULT_TOKEN_FILE or TRUSTYARD_VAULT_TOKEN -- see
 // loadSecret.
 func LoadVaultToken() (string, error) {
-	return loadSecret("TRUSTMATE_VAULT_TOKEN_FILE", "TRUSTMATE_VAULT_TOKEN", "vault auth token")
+	return loadSecret("TRUSTYARD_VAULT_TOKEN_FILE", "TRUSTYARD_VAULT_TOKEN", "vault auth token")
 }
 
 func (v *VaultKeyStore) Exists(ctx context.Context, ref KeyRef) (bool, error) {

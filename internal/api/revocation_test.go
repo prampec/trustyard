@@ -17,9 +17,9 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func TestGetCRLIntermediate(t *testing.T) {

@@ -5,12 +5,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/store/storetest"
+	"github.com/prampec/trustyard/internal/store/storetest"
 )
 
 func openTest(t *testing.T) *SQLiteStore {
 	t.Helper()
-	path := filepath.Join(t.TempDir(), "trustmate.db")
+	path := filepath.Join(t.TempDir(), "trustyard.db")
 	db, err := Open(path)
 	if err != nil {
 		t.Fatalf("Open: %v", err)
@@ -27,7 +27,7 @@ func TestOpenAndPing(t *testing.T) {
 }
 
 func TestMigrationsAreIdempotent(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "trustmate.db")
+	path := filepath.Join(t.TempDir(), "trustyard.db")
 	db1, err := Open(path)
 	if err != nil {
 		t.Fatalf("first Open: %v", err)

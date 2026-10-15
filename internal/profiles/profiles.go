@@ -8,7 +8,7 @@ import (
 	"crypto/x509"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
+	"github.com/prampec/trustyard/internal/keystore"
 )
 
 // Profile is a leaf-certificate issuance policy. Root/intermediate CA

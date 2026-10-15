@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/tsa"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/tsa"
 )
 
 // maxTSARequestBytes bounds how much of a timestamp-query body we read --

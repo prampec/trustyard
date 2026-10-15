@@ -1,8 +1,8 @@
-// Command trustmate-admin is the operator CLI for TrustMate's admin-only
+// Command trustyard-admin is the operator CLI for Trustyard's admin-only
 // REST endpoints: certificate profiles, the API client roster, and the
 // audit trail. It is a thin wrapper over the same REST API a human would
 // otherwise need a GUI for -- see docs/design.md's Phase 3 roadmap entry
-// and internal/cliclient, which both this and cmd/trustmate-management
+// and internal/cliclient, which both this and cmd/trustyard-management
 // share.
 package main
 
@@ -12,8 +12,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/prampec/trustmate/internal/cliclient"
-	"github.com/prampec/trustmate/internal/version"
+	"github.com/prampec/trustyard/internal/cliclient"
+	"github.com/prampec/trustyard/internal/version"
 )
 
 func main() {
@@ -32,7 +32,7 @@ func main() {
 	case "acme":
 		runACME(os.Args[2:])
 	case "version", "--version", "-version":
-		fmt.Println("trustmate-admin " + version.Version)
+		fmt.Println("trustyard-admin " + version.Version)
 	default:
 		usage()
 		os.Exit(cliclient.ExitUsage)
@@ -40,19 +40,19 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `trustmate-admin: operator CLI for TrustMate's admin-only REST endpoints.
+	fmt.Fprint(os.Stderr, `trustyard-admin: operator CLI for Trustyard's admin-only REST endpoints.
 
 Usage:
-  trustmate-admin profiles list    [flags]
-  trustmate-admin profiles reload  [flags]
-  trustmate-admin clients add      --csr=<file> --role=admin|manager [flags]
-  trustmate-admin clients list     [flags]
-  trustmate-admin audit list       [--limit=N] [flags]
-  trustmate-admin acme issue-eab-token --role=admin|manager [flags]
-  trustmate-admin version
+  trustyard-admin profiles list    [flags]
+  trustyard-admin profiles reload  [flags]
+  trustyard-admin clients add      --csr=<file> --role=admin|manager [flags]
+  trustyard-admin clients list     [flags]
+  trustyard-admin audit list       [--limit=N] [flags]
+  trustyard-admin acme issue-eab-token --role=admin|manager [flags]
+  trustyard-admin version
 
-Flags (all connection flags default from TRUSTMATE_CLIENT_{SERVER,CERT,KEY,CA}):
-  --server   TrustMate server base URL (default https://localhost:8080)
+Flags (all connection flags default from TRUSTYARD_CLIENT_{SERVER,CERT,KEY,CA}):
+  --server   Trustyard server base URL (default https://localhost:8080)
   --cert     client certificate PEM (must hold the admin role)
   --key      client private key PEM
   --ca       CA bundle PEM to verify the server
@@ -204,10 +204,10 @@ func printJSON(v any) {
 }
 
 func fatal(err error) {
-	cliclient.Fail("trustmate-admin", err)
+	cliclient.Fail("trustyard-admin", err)
 }
 
 func fatalUsage(msg string) {
-	fmt.Fprintln(os.Stderr, "trustmate-admin:", msg)
+	fmt.Fprintln(os.Stderr, "trustyard-admin:", msg)
 	os.Exit(cliclient.ExitUsage)
 }

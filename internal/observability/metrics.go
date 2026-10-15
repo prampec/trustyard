@@ -34,44 +34,44 @@ func NewMetrics(instanceName string) *Metrics {
 	m := &Metrics{
 		Registry: reg,
 		InstanceInfo: prometheus.NewGauge(prometheus.GaugeOpts{
-			Name:        "trustmate_instance_info",
+			Name:        "trustyard_instance_info",
 			Help:        "Always 1; labeled with the configured instance name.",
 			ConstLabels: prometheus.Labels{"instance": instanceName},
 		}),
 		CertificatesIssuedTotal: prometheus.NewCounterVec(prometheus.CounterOpts{
-			Name: "trustmate_certificates_issued_total",
+			Name: "trustyard_certificates_issued_total",
 			Help: "Total number of leaf certificates issued, by profile.",
 		}, []string{"profile"}),
 		CertificatesRevokedTotal: prometheus.NewCounter(prometheus.CounterOpts{
-			Name: "trustmate_certificates_revoked_total",
+			Name: "trustyard_certificates_revoked_total",
 			Help: "Total number of certificates revoked.",
 		}),
 		OCSPRequestsTotal: prometheus.NewCounterVec(prometheus.CounterOpts{
-			Name: "trustmate_ocsp_requests_total",
+			Name: "trustyard_ocsp_requests_total",
 			Help: "Total number of OCSP requests handled, by response status.",
 		}, []string{"status"}),
 		OCSPRequestDuration: prometheus.NewHistogram(prometheus.HistogramOpts{
-			Name: "trustmate_ocsp_request_duration_seconds",
+			Name: "trustyard_ocsp_request_duration_seconds",
 			Help: "OCSP request handling latency.",
 		}),
 		TSARequestsTotal: prometheus.NewCounterVec(prometheus.CounterOpts{
-			Name: "trustmate_tsa_requests_total",
+			Name: "trustyard_tsa_requests_total",
 			Help: "Total number of RFC 3161 timestamp requests handled, by response status.",
 		}, []string{"status"}),
 		TSARequestDuration: prometheus.NewHistogram(prometheus.HistogramOpts{
-			Name: "trustmate_tsa_request_duration_seconds",
+			Name: "trustyard_tsa_request_duration_seconds",
 			Help: "TSA request handling latency.",
 		}),
 		StoreUp: prometheus.NewGauge(prometheus.GaugeOpts{
-			Name: "trustmate_store_up",
+			Name: "trustyard_store_up",
 			Help: "1 if the datastore was reachable on the last readiness check, else 0.",
 		}),
 		ACMEAccountsTotal: prometheus.NewCounter(prometheus.CounterOpts{
-			Name: "trustmate_acme_accounts_total",
+			Name: "trustyard_acme_accounts_total",
 			Help: "Total number of ACME accounts created via External Account Binding.",
 		}),
 		ACMEOrdersTotal: prometheus.NewCounterVec(prometheus.CounterOpts{
-			Name: "trustmate_acme_orders_total",
+			Name: "trustyard_acme_orders_total",
 			Help: "Total number of ACME orders, by outcome (created, finalized).",
 		}, []string{"outcome"}),
 	}

@@ -11,8 +11,8 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/version"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/version"
 )
 
 // ModuleConfig controls which optional route groups are registered.

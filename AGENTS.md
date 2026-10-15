@@ -4,7 +4,7 @@ Instructions for AI coding agents working in this repository.
 
 ## Project
 
-TrustMate is a self-contained Certificate Authority service (CA issuance,
+Trustyard is a self-contained Certificate Authority service (CA issuance,
 CRL, OCSP, RFC 3161 TSA) written in Go. See `docs/design.md` for the full
 design and `README.md` for the quick start.
 

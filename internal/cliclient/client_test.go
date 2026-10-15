@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-const problemBody = `{"type":"urn:trustmate:problem:unknown-profile","title":"Unknown certificate profile","status":400,"available_profiles":["server-tls"]}`
+const problemBody = `{"type":"urn:trustyard:problem:unknown-profile","title":"Unknown certificate profile","status":400,"available_profiles":["server-tls"]}`
 
 func testClient(t *testing.T) *Client {
 	t.Helper()
@@ -30,7 +30,7 @@ func testClient(t *testing.T) *Client {
 	mux.HandleFunc("GET /boom", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/problem+json")
 		w.WriteHeader(http.StatusInternalServerError)
-		_, _ = w.Write([]byte(`{"type":"urn:trustmate:problem:internal-error","title":"Internal error","status":500}`))
+		_, _ = w.Write([]byte(`{"type":"urn:trustyard:problem:internal-error","title":"Internal error","status":500}`))
 	})
 	srv := httptest.NewTLSServer(mux)
 	t.Cleanup(srv.Close)
@@ -57,7 +57,7 @@ func TestAPIErrorCarriesProblem(t *testing.T) {
 		t.Errorf("StatusCode = %d", apiErr.StatusCode)
 	}
 	p := apiErr.Problem()
-	if p == nil || p["type"] != "urn:trustmate:problem:unknown-profile" {
+	if p == nil || p["type"] != "urn:trustyard:problem:unknown-profile" {
 		t.Errorf("Problem() = %v", p)
 	}
 	if !strings.Contains(err.Error(), "400") || !strings.Contains(err.Error(), "unknown-profile") {
@@ -102,7 +102,7 @@ func TestFail(t *testing.T) {
 		wantStderr string
 	}{
 		{"/problem", ExitRejected, problemBody},
-		{"/boom", ExitServer, `"urn:trustmate:problem:internal-error"`},
+		{"/boom", ExitServer, `"urn:trustyard:problem:internal-error"`},
 	} {
 		cmd := exec.Command(os.Args[0], "-test.run=^TestFail$")
 		cmd.Env = append(os.Environ(), "CLICLIENT_FAIL_PATH="+tc.path)

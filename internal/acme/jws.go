@@ -2,7 +2,7 @@
 // primitives an RFC 8555 ACME server needs: parsing/verifying the
 // flattened-JSON request signatures ACME clients send, and computing a
 // JWK thumbprint to use as an account's stable identifier. It knows
-// nothing about HTTP routes or TrustMate's certificate/store types --
+// nothing about HTTP routes or Trustyard's certificate/store types --
 // see internal/api/acme.go for the handlers that wire this into the
 // REST surface. See docs/design.md's Phase 5 roadmap entry.
 package acme
@@ -91,9 +91,9 @@ func ParseJWS(body []byte) (*JWS, error) {
 
 // Verify checks the JWS signature against pub, dispatching on
 // j.Header.Alg. Supports ES256 (*ecdsa.PublicKey, P-256) and RS256
-// (*rsa.PublicKey) -- the two account-key algorithms TrustMate's own
+// (*rsa.PublicKey) -- the two account-key algorithms Trustyard's own
 // issuance already supports (keystore.AlgorithmECDSAP256/RSA2048), kept
-// consistent rather than adding JOSE algorithms TrustMate can't issue
+// consistent rather than adding JOSE algorithms Trustyard can't issue
 // certificates for anyway.
 func (j *JWS) Verify(pub crypto.PublicKey) error {
 	switch j.Header.Alg {
@@ -171,7 +171,7 @@ type jwkRSA struct {
 // PublicKeyToJWK renders pub as its canonical (RFC 7638 thumbprint-form)
 // JWK JSON, and separately as the fuller header-JWK object the client
 // itself would submit (which crypto11/RFC 7517 clients also accept back
-// unchanged) -- both are the same bytes here since TrustMate only ever
+// unchanged) -- both are the same bytes here since Trustyard only ever
 // needs the required members.
 func PublicKeyToJWK(pub crypto.PublicKey) ([]byte, error) {
 	switch k := pub.(type) {

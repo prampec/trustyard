@@ -1,4 +1,4 @@
-// Package config loads TrustMate's configuration from defaults, an
+// Package config loads Trustyard's configuration from defaults, an
 // optional YAML file, and environment variable overrides, in that
 // precedence order (env always wins), per docs/design.md's "container
 // ready configuration" requirement.
@@ -11,8 +11,8 @@ type Config struct {
 	// InstanceName identifies this deployment -- it seeds the Common Name
 	// of every certificate generated at bootstrap (see RootCommonName
 	// etc.) and is surfaced in startup logs, /healthz, /readyz, and the
-	// trustmate_instance_info metric, so an operator running more than
-	// one TrustMate instance (or replica set) can tell them apart.
+	// trustyard_instance_info metric, so an operator running more than
+	// one Trustyard instance (or replica set) can tell them apart.
 	InstanceName string          `yaml:"instance_name"`
 	Server       ServerConfig    `yaml:"server"`
 	Log          LogConfig       `yaml:"log"`
@@ -126,7 +126,7 @@ type ProfilesConfig struct {
 // RootCommonName, IntermediateCommonName, AdminCommonName,
 // ServerCommonName, and TSACommonName are the Common Names bootstrap
 // issues each first-run certificate under, each derived from
-// InstanceName (e.g. InstanceName "TrustMate" gives "TrustMate Root
+// InstanceName (e.g. InstanceName "Trustyard" gives "Trustyard Root
 // CA"). There's no way to override one independently of the others --
 // InstanceName is the single knob.
 func (c Config) RootCommonName() string         { return c.InstanceName + " Root CA" }
@@ -139,7 +139,7 @@ func (c Config) TSACommonName() string          { return c.InstanceName + " TSA"
 // environment overrides are applied.
 func Defaults() Config {
 	return Config{
-		InstanceName: "TrustMate",
+		InstanceName: "Trustyard",
 		Server: ServerConfig{
 			ListenAddr:    ":8080",
 			TLSSANs:       []string{"localhost"},
@@ -155,7 +155,7 @@ func Defaults() Config {
 		},
 		Store: StoreConfig{
 			Driver: "sqlite",
-			DSN:    "./data/trustmate.db",
+			DSN:    "./data/trustyard.db",
 		},
 		Keystore: KeystoreConfig{
 			Driver: "file",

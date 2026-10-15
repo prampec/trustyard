@@ -25,8 +25,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/keystore/keystoretest"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/keystore/keystoretest"
 )
 
 // fakeTransit is a minimal in-process stand-in for Vault's Transit
@@ -228,8 +228,8 @@ func TestVaultKeyStoreWrongTokenFails(t *testing.T) {
 }
 
 func TestLoadVaultTokenFromEnv(t *testing.T) {
-	os.Unsetenv("TRUSTMATE_VAULT_TOKEN_FILE")
-	t.Setenv("TRUSTMATE_VAULT_TOKEN", "env-token")
+	os.Unsetenv("TRUSTYARD_VAULT_TOKEN_FILE")
+	t.Setenv("TRUSTYARD_VAULT_TOKEN", "env-token")
 
 	token, err := keystore.LoadVaultToken()
 	if err != nil {
@@ -246,7 +246,7 @@ func TestLoadVaultTokenFromFile(t *testing.T) {
 	if err := os.WriteFile(path, []byte("file-token\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("TRUSTMATE_VAULT_TOKEN_FILE", path)
+	t.Setenv("TRUSTYARD_VAULT_TOKEN_FILE", path)
 
 	token, err := keystore.LoadVaultToken()
 	if err != nil {
@@ -264,10 +264,10 @@ func TestLoadVaultTokenFromFile(t *testing.T) {
 // .github/workflows/ci.yml) sets both env vars, giving real-protocol
 // coverage beyond fakeTransit's approximation of the wire format.
 func TestVaultKeyStoreContractAgainstRealVault(t *testing.T) {
-	addr := os.Getenv("TRUSTMATE_VAULT_TEST_ADDR")
-	token := os.Getenv("TRUSTMATE_VAULT_TEST_TOKEN")
+	addr := os.Getenv("TRUSTYARD_VAULT_TEST_ADDR")
+	token := os.Getenv("TRUSTYARD_VAULT_TEST_TOKEN")
 	if addr == "" || token == "" {
-		t.Skip("TRUSTMATE_VAULT_TEST_ADDR/TRUSTMATE_VAULT_TEST_TOKEN not set; skipping real-Vault-backed test")
+		t.Skip("TRUSTYARD_VAULT_TEST_ADDR/TRUSTYARD_VAULT_TEST_TOKEN not set; skipping real-Vault-backed test")
 	}
 	ks, err := keystore.NewVaultKeyStore(keystore.VaultConfig{Address: addr}, token)
 	if err != nil {
@@ -277,8 +277,8 @@ func TestVaultKeyStoreContractAgainstRealVault(t *testing.T) {
 }
 
 func TestLoadVaultTokenNeitherSetErrors(t *testing.T) {
-	os.Unsetenv("TRUSTMATE_VAULT_TOKEN_FILE")
-	os.Unsetenv("TRUSTMATE_VAULT_TOKEN")
+	os.Unsetenv("TRUSTYARD_VAULT_TOKEN_FILE")
+	os.Unsetenv("TRUSTYARD_VAULT_TOKEN")
 
 	if _, err := keystore.LoadVaultToken(); err == nil {
 		t.Fatal("LoadVaultToken with neither env var set returned nil error, want error")

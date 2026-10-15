@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/prampec/trustmate/internal/config"
-	"github.com/prampec/trustmate/internal/keystore"
+	"github.com/prampec/trustyard/internal/config"
+	"github.com/prampec/trustyard/internal/keystore"
 )
 
 // newPKCS11KeyStore is only compiled into binaries built with

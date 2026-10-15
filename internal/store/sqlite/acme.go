@@ -11,7 +11,7 @@ import (
 
 	sqlite3 "modernc.org/sqlite"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // sqliteConstraint and sqliteConstraintUnique are the (generic and

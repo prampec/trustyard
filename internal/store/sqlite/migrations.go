@@ -5,7 +5,7 @@ import (
 	"embed"
 	"time"
 
-	dbmigrate "github.com/prampec/trustmate/internal/store/migrate"
+	dbmigrate "github.com/prampec/trustyard/internal/store/migrate"
 )
 
 //go:embed migrations/*.sql

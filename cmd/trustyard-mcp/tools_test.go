@@ -30,10 +30,10 @@ import (
 	"github.com/digitorus/timestamp"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/prampec/trustmate/internal/cliclient"
+	"github.com/prampec/trustyard/internal/cliclient"
 )
 
-// fakeCA stands in for TrustMate: enough of the REST surface to exercise
+// fakeCA stands in for Trustyard: enough of the REST surface to exercise
 // every tool's request shaping and response handling.
 type fakeCA struct {
 	t          *testing.T
@@ -135,7 +135,7 @@ func (f *fakeCA) handler() http.Handler {
 		if req.Profile != "tls-server" {
 			w.WriteHeader(http.StatusBadRequest)
 			writeJSON(w, map[string]any{
-				"type": "urn:trustmate:problem:unknown-profile", "title": "Unknown certificate profile", "status": 400,
+				"type": "urn:trustyard:problem:unknown-profile", "title": "Unknown certificate profile", "status": 400,
 				"detail": "no profile named " + strconv.Quote(req.Profile), "available_profiles": []string{"tls-server"},
 			})
 			return
@@ -373,7 +373,7 @@ func TestIssueCertificateWithCSR(t *testing.T) {
 func TestIssueCertificateServerError(t *testing.T) {
 	h := newHarness(t, false)
 	msg := h.call(t, "issue_certificate", map[string]any{"profile": "nope", "name": "x", "common_name": "x"}, nil)
-	for _, want := range []string{"urn:trustmate:problem:unknown-profile", `"available_profiles":["tls-server"]`} {
+	for _, want := range []string{"urn:trustyard:problem:unknown-profile", `"available_profiles":["tls-server"]`} {
 		if !strings.Contains(msg, want) {
 			t.Errorf("error = %q, want server's problem document passed through (missing %s)", msg, want)
 		}

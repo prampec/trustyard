@@ -1,4 +1,4 @@
-// Package bootstrap drives TrustMate's first-run setup: generating the
+// Package bootstrap drives Trustyard's first-run setup: generating the
 // root CA, intermediate CA, admin REST access certificate, and the
 // server's own TLS certificate, and persisting the default certificate
 // profile. See docs/design.md's Phase 0 roadmap entry.
@@ -19,12 +19,12 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/prampec/trustmate/internal/config"
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/tsa"
+	"github.com/prampec/trustyard/internal/config"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/tsa"
 )
 
 const (

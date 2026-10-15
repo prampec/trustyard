@@ -1,5 +1,5 @@
-// Package cliclient is the mTLS REST client shared by cmd/trustmate-admin
-// and cmd/trustmate-management -- both CLIs are thin wrappers over the
+// Package cliclient is the mTLS REST client shared by cmd/trustyard-admin
+// and cmd/trustyard-management -- both CLIs are thin wrappers over the
 // same admin/manager REST endpoints a human would otherwise need a GUI
 // for, so the HTTP/TLS plumbing lives here once instead of twice. See
 // docs/design.md's Phase 3 roadmap entry ("admin and management CLI").
@@ -28,14 +28,14 @@ type Flags struct {
 }
 
 // RegisterFlags adds the shared connection flags to fs, defaulting from
-// TRUSTMATE_CLIENT_{SERVER,CERT,KEY,CA} so a CLI invocation doesn't need
+// TRUSTYARD_CLIENT_{SERVER,CERT,KEY,CA} so a CLI invocation doesn't need
 // to repeat them on every call.
 func RegisterFlags(fs *flag.FlagSet) *Flags {
 	f := &Flags{}
-	fs.StringVar(&f.Server, "server", envOr("TRUSTMATE_CLIENT_SERVER", "https://localhost:8080"), "TrustMate server base URL")
-	fs.StringVar(&f.Cert, "cert", envOr("TRUSTMATE_CLIENT_CERT", ""), "path to the client certificate PEM (mTLS identity)")
-	fs.StringVar(&f.Key, "key", envOr("TRUSTMATE_CLIENT_KEY", ""), "path to the client private key PEM")
-	fs.StringVar(&f.CA, "ca", envOr("TRUSTMATE_CLIENT_CA", ""), "path to a CA bundle PEM to verify the server (defaults to the system trust store)")
+	fs.StringVar(&f.Server, "server", envOr("TRUSTYARD_CLIENT_SERVER", "https://localhost:8080"), "Trustyard server base URL")
+	fs.StringVar(&f.Cert, "cert", envOr("TRUSTYARD_CLIENT_CERT", ""), "path to the client certificate PEM (mTLS identity)")
+	fs.StringVar(&f.Key, "key", envOr("TRUSTYARD_CLIENT_KEY", ""), "path to the client private key PEM")
+	fs.StringVar(&f.CA, "ca", envOr("TRUSTYARD_CLIENT_CA", ""), "path to a CA bundle PEM to verify the server (defaults to the system trust store)")
 	return f
 }
 
@@ -57,7 +57,7 @@ type Client struct {
 // to look up a role for.
 func New(f *Flags) (*Client, error) {
 	if f.Cert == "" || f.Key == "" {
-		return nil, fmt.Errorf("cliclient: --cert and --key (or TRUSTMATE_CLIENT_CERT/TRUSTMATE_CLIENT_KEY) are required")
+		return nil, fmt.Errorf("cliclient: --cert and --key (or TRUSTYARD_CLIENT_CERT/TRUSTYARD_CLIENT_KEY) are required")
 	}
 	cert, err := tls.LoadX509KeyPair(f.Cert, f.Key)
 	if err != nil {

@@ -5,20 +5,20 @@ import (
 	"os"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/store/storetest"
+	"github.com/prampec/trustyard/internal/store/storetest"
 )
 
 // openTest connects to the Postgres instance named by
-// TRUSTMATE_PG_TEST_DSN, skipping the test cleanly when it's unset --
+// TRUSTYARD_PG_TEST_DSN, skipping the test cleanly when it's unset --
 // there's no way to spin up a throwaway Postgres locally the way
 // sqlite's openTest uses a t.TempDir() file, and this sandbox doesn't
 // have Docker available. CI sets the env var against a postgres:16
 // service container (see .github/workflows/ci.yml) for real coverage.
 func openTest(t *testing.T) *PostgresStore {
 	t.Helper()
-	dsn := os.Getenv("TRUSTMATE_PG_TEST_DSN")
+	dsn := os.Getenv("TRUSTYARD_PG_TEST_DSN")
 	if dsn == "" {
-		t.Skip("TRUSTMATE_PG_TEST_DSN not set; skipping Postgres-backed test")
+		t.Skip("TRUSTYARD_PG_TEST_DSN not set; skipping Postgres-backed test")
 	}
 	db, err := Open(dsn)
 	if err != nil {
@@ -42,9 +42,9 @@ func TestOpenAndPing(t *testing.T) {
 }
 
 func TestMigrationsAreIdempotent(t *testing.T) {
-	dsn := os.Getenv("TRUSTMATE_PG_TEST_DSN")
+	dsn := os.Getenv("TRUSTYARD_PG_TEST_DSN")
 	if dsn == "" {
-		t.Skip("TRUSTMATE_PG_TEST_DSN not set; skipping Postgres-backed test")
+		t.Skip("TRUSTYARD_PG_TEST_DSN not set; skipping Postgres-backed test")
 	}
 	db1, err := Open(dsn)
 	if err != nil {

@@ -17,16 +17,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/bootstrap"
-	"github.com/prampec/trustmate/internal/config"
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/observability"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/revocation"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/sqlite"
-	"github.com/prampec/trustmate/internal/tsa"
+	"github.com/prampec/trustyard/internal/bootstrap"
+	"github.com/prampec/trustyard/internal/config"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/observability"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/revocation"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/tsa"
 )
 
 // newTestDeps bootstraps a full CA (root/intermediate/admin/server-tls)
@@ -37,7 +37,7 @@ import (
 func newTestDeps(t *testing.T, mods ModuleConfig) Deps {
 	t.Helper()
 
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}

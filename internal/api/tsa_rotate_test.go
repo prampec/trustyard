@@ -11,7 +11,7 @@ import (
 
 	"github.com/digitorus/timestamp"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 func TestRotateTSARequiresAdmin(t *testing.T) {

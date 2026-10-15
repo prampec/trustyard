@@ -12,11 +12,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/config"
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/sqlite"
-	"github.com/prampec/trustmate/internal/tsa"
+	"github.com/prampec/trustyard/internal/config"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/tsa"
 )
 
 func discardLogger() *slog.Logger {
@@ -25,7 +25,7 @@ func discardLogger() *slog.Logger {
 
 func newTestStore(t *testing.T) store.Store {
 	t.Helper()
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}

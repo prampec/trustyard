@@ -1,32 +1,32 @@
 {
-  "name": "trustmate",
-  "displayName": "TrustMate",
-  "description": "Operate a TrustMate certificate authority: issue, preview, inspect and revoke certificates, read CRLs and request RFC 3161 timestamps",
+  "name": "trustyard",
+  "displayName": "Trustyard",
+  "description": "Operate a Trustyard certificate authority: issue, preview, inspect and revoke certificates, read CRLs and request RFC 3161 timestamps",
   "author": {
     "name": "prampec",
     "url": "https://github.com/prampec"
   },
-  "homepage": "https://github.com/prampec/trustmate#mcp-server-for-ai-assistants",
-  "repository": "https://github.com/prampec/trustmate",
+  "homepage": "https://github.com/prampec/trustyard#mcp-server-for-ai-assistants",
+  "repository": "https://github.com/prampec/trustyard",
   "keywords": ["pki", "certificates", "x509", "ca", "ocsp", "crl", "tsa", "mcp"],
   "mcpServers": {
-    "trustmate": {
-      "command": "trustmate-mcp",
+    "trustyard": {
+      "command": "trustyard-mcp",
       "env": {
-        "TRUSTMATE_CLIENT_SERVER": "${user_config.server}",
-        "TRUSTMATE_CLIENT_CERT": "${user_config.client_cert}",
-        "TRUSTMATE_CLIENT_KEY": "${user_config.client_key}",
-        "TRUSTMATE_CLIENT_CA": "${user_config.server_ca}",
-        "TRUSTMATE_MCP_OUTPUT_DIR": "${user_config.output_dir}",
-        "TRUSTMATE_MCP_READ_ONLY": "${user_config.read_only}"
+        "TRUSTYARD_CLIENT_SERVER": "${user_config.server}",
+        "TRUSTYARD_CLIENT_CERT": "${user_config.client_cert}",
+        "TRUSTYARD_CLIENT_KEY": "${user_config.client_key}",
+        "TRUSTYARD_CLIENT_CA": "${user_config.server_ca}",
+        "TRUSTYARD_MCP_OUTPUT_DIR": "${user_config.output_dir}",
+        "TRUSTYARD_MCP_READ_ONLY": "${user_config.read_only}"
       }
     }
   },
   "userConfig": {
     "server": {
       "type": "string",
-      "title": "TrustMate server URL",
-      "description": "Base URL of the TrustMate REST API, e.g. https://ca.example.com:8080",
+      "title": "Trustyard server URL",
+      "description": "Base URL of the Trustyard REST API, e.g. https://ca.example.com:8080",
       "required": true
     },
     "client_cert": {
@@ -38,13 +38,13 @@
     "client_key": {
       "type": "file",
       "title": "Client private key",
-      "description": "PEM private key for the client certificate. Only trustmate-mcp reads it; it never enters the conversation",
+      "description": "PEM private key for the client certificate. Only trustyard-mcp reads it; it never enters the conversation",
       "required": true
     },
     "server_ca": {
       "type": "file",
       "title": "Server CA bundle",
-      "description": "PEM bundle to verify the server, usually the TrustMate root CA (root.pem)",
+      "description": "PEM bundle to verify the server, usually the Trustyard root CA (root.pem)",
       "required": true
     },
     "output_dir": {

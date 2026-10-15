@@ -1,11 +1,11 @@
 ---
-name: trustmate
-description: Operate a TrustMate certificate authority with the trustmate MCP tools. Covers issuing, previewing, inspecting and revoking X.509 certificates, checking revocation via CRL, onboarding API clients and requesting RFC 3161 timestamps. Use when the user asks for a certificate, a TLS or signing cert, a cert's status or expiry, to revoke a cert, to add an API client, or to timestamp a file against TrustMate.
+name: trustyard
+description: Operate a Trustyard certificate authority with the trustyard MCP tools. Covers issuing, previewing, inspecting and revoking X.509 certificates, checking revocation via CRL, onboarding API clients and requesting RFC 3161 timestamps. Use when the user asks for a certificate, a TLS or signing cert, a cert's status or expiry, to revoke a cert, to add an API client, or to timestamp a file against Trustyard.
 ---
 
-# Operating TrustMate
+# Operating Trustyard
 
-TrustMate is a certificate authority. The `trustmate` MCP server reaches it
+Trustyard is a certificate authority. The `trustyard` MCP server reaches it
 with the user's mTLS client certificate. That certificate's role limits what
 you can do:
 
@@ -40,7 +40,7 @@ to turn off the plugin's "Read-only mode" option. Don't try to work around it.
 Errors carry an RFC 9457 problem document. Branch on its `type`, then use
 its extension members instead of guessing:
 
-| `type` (after `urn:trustmate:problem:`) | What to do |
+| `type` (after `urn:trustyard:problem:`) | What to do |
 |---|---|
 | `unknown-profile` | choose from `available_profiles` |
 | `missing-field` | supply `missing_fields` |
@@ -67,9 +67,9 @@ turned off.
   `dns_names` and `key_type` empty.
 - **Timestamp a file:** `timestamp_file`. Only the file's SHA-256 leaves the
   machine. The token is written to `<name>.tsr`.
-- **Verify locally:** the `trustmate://ca/root.pem` and
-  `trustmate://ca/intermediate.pem` resources hold the chain, e.g. for
+- **Verify locally:** the `trustyard://ca/root.pem` and
+  `trustyard://ca/intermediate.pem` resources hold the chain, e.g. for
   `openssl verify -CAfile root.pem -untrusted intermediate.pem cert.pem`.
 
 The full API, with each route's required role and the error catalogue, is the
-`trustmate://openapi.yaml` resource.
+`trustyard://openapi.yaml` resource.

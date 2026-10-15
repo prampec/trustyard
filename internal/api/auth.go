@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // roleSatisfies reports whether a caller holding actual may access a

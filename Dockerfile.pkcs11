@@ -10,7 +10,7 @@ FROM golang:1.26 AS build
 WORKDIR /src
 COPY . .
 ARG VERSION=dev
-RUN CGO_ENABLED=1 GOOS=linux go build -trimpath -tags pkcs11 -ldflags="-s -w -X github.com/prampec/trustmate/internal/version.Version=${VERSION}" -o /out/trustmated ./cmd/trustmated
+RUN CGO_ENABLED=1 GOOS=linux go build -trimpath -tags pkcs11 -ldflags="-s -w -X github.com/prampec/trustyard/internal/version.Version=${VERSION}" -o /out/trustyardd ./cmd/trustyardd
 
 # Runtime stage -- a minimal glibc base, not scratch: the vendor's
 # PKCS#11 module is a dynamically loaded .so that needs a real libc
@@ -20,7 +20,7 @@ RUN CGO_ENABLED=1 GOOS=linux go build -trimpath -tags pkcs11 -ldflags="-s -w -X 
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-COPY --from=build /out/trustmated /trustmated
+COPY --from=build /out/trustyardd /trustyardd
 EXPOSE 8080
 USER 65532:65532
-ENTRYPOINT ["/trustmated"]
+ENTRYPOINT ["/trustyardd"]

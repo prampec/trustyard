@@ -1,6 +1,6 @@
 // ACME (RFC 8555) handlers: automated certificate enrollment via
 // External Account Binding rather than domain-validated http-01/dns-01
-// challenges. TrustMate's certificates are role-bound API-access client
+// challenges. Trustyard's certificates are role-bound API-access client
 // certs (see store.ClientRole), not domain-validated web certs, so an
 // admin vouching for a requester out-of-band (the same trust boundary
 // POST /v1/clients already uses) is what "authorization" means here --
@@ -9,13 +9,13 @@
 // underlying JWS/JWK primitives and docs/design.md's Phase 5 roadmap
 // entry.
 //
-// Deliberate deviations from strict RFC 8555 conformance, given TrustMate
+// Deliberate deviations from strict RFC 8555 conformance, given Trustyard
 // has no domain-validation concept to anchor the usual authorization
 // flow to:
 //   - Orders skip "pending": EAB already proved authorization when the
 //     account was created, so an order is "ready" (no challenges to
 //     complete) the instant it's created.
-//   - Order identifiers use a custom "trustmate-client" type (RFC 8555
+//   - Order identifiers use a custom "trustyard-client" type (RFC 8555
 //     allows extensible identifier types) whose value is the requested
 //     certificate's subject common name.
 //   - GET /v1/acme/order/{id}, GET /v1/acme/authorization/{id}, and
@@ -40,10 +40,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/prampec/trustmate/internal/acme"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/acme"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 const (
@@ -380,11 +380,11 @@ type acmeNewOrderPayload struct {
 	Identifiers []acmeIdentifier `json:"identifiers"`
 }
 
-// acmeIdentifierType is TrustMate's custom ACME identifier type (RFC
+// acmeIdentifierType is Trustyard's custom ACME identifier type (RFC
 // 8555 permits identifier types beyond "dns") -- its value is the
 // requested certificate's subject common name, since these are
 // role-bound client-access certs, not domain-validated ones.
-const acmeIdentifierType = "trustmate-client"
+const acmeIdentifierType = "trustyard-client"
 
 func handleACMENewOrder(deps Deps) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -489,7 +489,7 @@ func handleACMEGetOrder(deps Deps) http.HandlerFunc {
 
 // handleACMEGetAuthorization synthesizes an already-valid authorization
 // for the order sharing its id -- see this file's package doc comment:
-// TrustMate has one authorization per order, auto-valid, with no
+// Trustyard has one authorization per order, auto-valid, with no
 // challenges to complete.
 func handleACMEGetAuthorization(deps Deps) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

@@ -18,8 +18,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/prampec/trustmate/internal/acme"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/acme"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // acmeTestClient is a minimal, from-scratch ACME client used only to

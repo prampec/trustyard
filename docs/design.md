@@ -1,4 +1,4 @@
-# TrustMate — a self-contained CA + TSA service (product design)
+# Trustyard — a self-contained CA + TSA service (product design)
 
 Status: idea / early setup. The idea of creating a product like this came from working with
 EJBCA + SignServer, and step-ca. While these solutions are great
@@ -25,7 +25,7 @@ products built for general-purpose enterprise PKI administration by human
 operators, when what we actually want is a small, deterministic, scriptable
 service.
 
-**TrustMate** generalizes that idea beyond just a test
+**Trustyard** generalizes that idea beyond just a test
 environment: a self-contained CA/OCSP/TSA service — no dependency on any
 other CA/TSA product, only open-source *libraries* — that is REST-first,
 has no admin GUI, is containerized by construction (a single closed-scope
@@ -200,7 +200,7 @@ sprawl"):
    downstream deployments can wire into their log pipeline of choice, plus
    the Prometheus metrics registry used by `api` and the other modules.
 10. **`acme`** — Phase 5's automated enrollment endpoint (RFC 8555 subset).
-    TrustMate's certificates are role-bound API-access client certs, not
+    Trustyard's certificates are role-bound API-access client certs, not
     domain-validated web certs, so authorization uses RFC 8555 section
     7.3.4's External Account Binding (an admin-issued, one-time HMAC
     credential — `POST /v1/acme/eab-tokens`, admin role required) instead
@@ -213,7 +213,7 @@ sprawl"):
     and reuses the same issuance path (`issueLeafCertificate`) as
     `POST /v1/clients`. Enable/disable via config (`modules.acme`, off by
     default); when disabled, no `/v1/acme/*` routes are registered.
-11. **`mcp`** — `cmd/trustmate-mcp`, a local Model Context Protocol
+11. **`mcp`** — `cmd/trustyard-mcp`, a local Model Context Protocol
     server (stdio) that exposes the REST API as tools for AI assistants.
     It is a third thin client over `internal/cliclient`, not a server-side
     feature: the mTLS client certificate stays in the MCP process's local
@@ -261,7 +261,7 @@ GET    /llms.txt                     llms.txt summary for AI agents       (disco
 ```
 
 Errors are RFC 9457 `application/problem+json` with stable
-`urn:trustmate:problem:*` type URIs (ACME routes use RFC 8555's
+`urn:trustyard:problem:*` type URIs (ACME routes use RFC 8555's
 `urn:ietf:params:acme:error:*`).
 
 Auth: mutual TLS client certs or a bearer token for `/v1/certificates` and
@@ -296,7 +296,7 @@ server-issued signing identity — replaces the SignServer half.
 revocation via REST, audit log endpoint, `admin` and `management` CLI, `/metrics`,
 request-level auth (mTLS or bearer tokens).
 
-**Phase 3.5**: `trustmate-mcp` (module 11 above) — MCP bridge over the
+**Phase 3.5**: `trustyard-mcp` (module 11 above) — MCP bridge over the
 same REST endpoints the CLIs use. Implemented.
 
 **Phase 4**: storage interface's Postgres implementation (alongside
@@ -361,7 +361,7 @@ verification against the existing design, plus two real gaps:
 - **Bootstrap race, fixed**: `bootstrap.Run`'s first-run CA generation
   checks for existing CA material and generates it if absent — a
   classic check-then-act race if two replicas start simultaneously
-  against a fresh, empty Postgres. `cmd/trustmated` now wraps that call
+  against a fresh, empty Postgres. `cmd/trustyardd` now wraps that call
   in a Postgres advisory lock (`postgres.WithAdvisoryLock`,
   `postgres.BootstrapLockKey`) when `store.driver` is `postgres`, so
   only one replica performs first-run generation; the rest block
@@ -418,8 +418,8 @@ verification against the existing design, plus two real gaps:
   bound to the EAB token that created the account — verified end to end
   in `internal/api/acme_test.go` against a from-scratch test ACME client
   (real ES256/HS256 JWS signing, not mocked).
-- Two `trustmated` replicas started simultaneously against the same
+- Two `trustyardd` replicas started simultaneously against the same
   empty Postgres database produce exactly one root/intermediate CA, not
   two — verified by `TestWithAdvisoryLockSerializes` in
   `internal/store/postgres`, which checks the underlying mutual-exclusion
-  property `cmd/trustmated`'s bootstrap wrapping depends on.
+  property `cmd/trustyardd`'s bootstrap wrapping depends on.

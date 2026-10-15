@@ -1,26 +1,26 @@
 version: "3.9"
 
 services:
-  trustmated:
-    image: ghcr.io/prampec/trustmate:latest
+  trustyardd:
+    image: ghcr.io/prampec/trustyard:latest
     ports:
       - "8182:8182"
     userns_mode: "keep-id:uid=65532,gid=65532"
     environment:
-      TRUSTMATE_LISTEN_ADDR: ":8182"
-      TRUSTMATE_TLS_SANS: "test.me"
-      TRUSTMATE_PUBLIC_BASE_URL: "https://test.me:8182"
-      TRUSTMATE_LOG_LEVEL: "INFO"
-      TRUSTMATE_ENABLE_REVOCATION: "true"
-      TRUSTMATE_ENABLE_TSA: "true"
-      TRUSTMATE_STORE_DSN: "/data/trustmate.db"
-      TRUSTMATE_KEYSTORE_DIR: "/data/keys"
-      TRUSTMATE_BOOTSTRAP_OUTPUT_DIR: "/data/bootstrap"
-      TRUSTMATE_KEK: "${TRUSTMATE_KEK:?set TRUSTMATE_KEK in the environment or a .env file}"
+      TRUSTYARD_LISTEN_ADDR: ":8182"
+      TRUSTYARD_TLS_SANS: "test.me"
+      TRUSTYARD_PUBLIC_BASE_URL: "https://test.me:8182"
+      TRUSTYARD_LOG_LEVEL: "INFO"
+      TRUSTYARD_ENABLE_REVOCATION: "true"
+      TRUSTYARD_ENABLE_TSA: "true"
+      TRUSTYARD_STORE_DSN: "/data/trustyard.db"
+      TRUSTYARD_KEYSTORE_DIR: "/data/keys"
+      TRUSTYARD_BOOTSTRAP_OUTPUT_DIR: "/data/bootstrap"
+      TRUSTYARD_KEK: "${TRUSTYARD_KEK:?set TRUSTYARD_KEK in the environment or a .env file}"
     volumes:
-      - trustmate-data:/data
+      - trustyard-data:/data
       - ./bootstrap:/data/bootstrap:Z
     restart: unless-stopped
 
 volumes:
-  trustmate-data:
+  trustyard-data:

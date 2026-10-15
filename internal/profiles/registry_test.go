@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/store/sqlite"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/store/sqlite"
 )
 
 func newTestRegistryRepo(t *testing.T) store.ProfileRepository {
 	t.Helper()
-	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustmate.db"))
+	st, err := sqlite.Open(filepath.Join(t.TempDir(), "trustyard.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open: %v", err)
 	}

@@ -74,7 +74,7 @@ func TestLoadUnsupportedDriverErrors(t *testing.T) {
 func TestLoadPostgresDriverAccepted(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "config.yaml")
-	if err := os.WriteFile(path, []byte("store:\n  driver: postgres\n  dsn: postgres://localhost/trustmate\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("store:\n  driver: postgres\n  dsn: postgres://localhost/trustyard\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	cfg, err := Load(path)
@@ -100,7 +100,7 @@ func TestLoadUnsupportedKeystoreDriverErrors(t *testing.T) {
 func TestLoadPKCS11KeystoreDriverAccepted(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "config.yaml")
-	yamlContent := "keystore:\n  driver: pkcs11\n  pkcs11:\n    module_path: /usr/lib/softhsm/libsofthsm2.so\n    token_label: trustmate\n"
+	yamlContent := "keystore:\n  driver: pkcs11\n  pkcs11:\n    module_path: /usr/lib/softhsm/libsofthsm2.so\n    token_label: trustyard\n"
 	if err := os.WriteFile(path, []byte(yamlContent), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -111,15 +111,15 @@ func TestLoadPKCS11KeystoreDriverAccepted(t *testing.T) {
 	if cfg.Keystore.Driver != "pkcs11" {
 		t.Errorf("Keystore.Driver = %q, want pkcs11", cfg.Keystore.Driver)
 	}
-	if cfg.Keystore.PKCS11.TokenLabel != "trustmate" {
-		t.Errorf("Keystore.PKCS11.TokenLabel = %q, want trustmate", cfg.Keystore.PKCS11.TokenLabel)
+	if cfg.Keystore.PKCS11.TokenLabel != "trustyard" {
+		t.Errorf("Keystore.PKCS11.TokenLabel = %q, want trustyard", cfg.Keystore.PKCS11.TokenLabel)
 	}
 }
 
 func TestLoadPKCS11TokenLabelAndSlotNumberMutuallyExclusive(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "config.yaml")
-	yamlContent := "keystore:\n  driver: pkcs11\n  pkcs11:\n    token_label: trustmate\n    slot_number: 0\n"
+	yamlContent := "keystore:\n  driver: pkcs11\n  pkcs11:\n    token_label: trustyard\n    slot_number: 0\n"
 	if err := os.WriteFile(path, []byte(yamlContent), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func TestLoadPKCS11TokenLabelAndSlotNumberMutuallyExclusive(t *testing.T) {
 
 func TestApplyEnvOverridesPKCS11SlotNumber(t *testing.T) {
 	cfg := Defaults()
-	t.Setenv("TRUSTMATE_PKCS11_SLOT_NUMBER", "3")
+	t.Setenv("TRUSTYARD_PKCS11_SLOT_NUMBER", "3")
 	ApplyEnvOverrides(&cfg)
 	if cfg.Keystore.PKCS11.SlotNumber == nil || *cfg.Keystore.PKCS11.SlotNumber != 3 {
 		t.Errorf("Keystore.PKCS11.SlotNumber = %v, want *3", cfg.Keystore.PKCS11.SlotNumber)
@@ -183,7 +183,7 @@ func TestLoadTrimsTrailingSlashFromPublicBaseURL(t *testing.T) {
 }
 
 func TestApplyEnvOverridesPublicBaseURL(t *testing.T) {
-	t.Setenv("TRUSTMATE_PUBLIC_BASE_URL", "https://ca.example.com")
+	t.Setenv("TRUSTYARD_PUBLIC_BASE_URL", "https://ca.example.com")
 	cfg, err := LoadFromEnv("")
 	if err != nil {
 		t.Fatalf("LoadFromEnv returned error: %v", err)
@@ -201,9 +201,9 @@ func TestApplyEnvOverridesPrecedence(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	t.Setenv("TRUSTMATE_LISTEN_ADDR", ":7070")
-	t.Setenv("TRUSTMATE_LOG_LEVEL", "WARN")
-	t.Setenv("TRUSTMATE_ENABLE_TSA", "false")
+	t.Setenv("TRUSTYARD_LISTEN_ADDR", ":7070")
+	t.Setenv("TRUSTYARD_LOG_LEVEL", "WARN")
+	t.Setenv("TRUSTYARD_ENABLE_TSA", "false")
 
 	cfg, err := LoadFromEnv(path)
 	if err != nil {
@@ -225,29 +225,29 @@ func TestApplyEnvOverridesPrecedence(t *testing.T) {
 
 func TestDefaultInstanceNameDerivesCommonNames(t *testing.T) {
 	cfg := Defaults()
-	if cfg.InstanceName != "TrustMate" {
-		t.Errorf("InstanceName = %q, want TrustMate", cfg.InstanceName)
+	if cfg.InstanceName != "Trustyard" {
+		t.Errorf("InstanceName = %q, want Trustyard", cfg.InstanceName)
 	}
-	if got, want := cfg.RootCommonName(), "TrustMate Root CA"; got != want {
+	if got, want := cfg.RootCommonName(), "Trustyard Root CA"; got != want {
 		t.Errorf("RootCommonName() = %q, want %q", got, want)
 	}
-	if got, want := cfg.IntermediateCommonName(), "TrustMate Intermediate CA"; got != want {
+	if got, want := cfg.IntermediateCommonName(), "Trustyard Intermediate CA"; got != want {
 		t.Errorf("IntermediateCommonName() = %q, want %q", got, want)
 	}
-	if got, want := cfg.AdminCommonName(), "TrustMate Admin Access"; got != want {
+	if got, want := cfg.AdminCommonName(), "Trustyard Admin Access"; got != want {
 		t.Errorf("AdminCommonName() = %q, want %q", got, want)
 	}
-	if got, want := cfg.ServerCommonName(), "TrustMate REST API"; got != want {
+	if got, want := cfg.ServerCommonName(), "Trustyard REST API"; got != want {
 		t.Errorf("ServerCommonName() = %q, want %q", got, want)
 	}
-	if got, want := cfg.TSACommonName(), "TrustMate TSA"; got != want {
+	if got, want := cfg.TSACommonName(), "Trustyard TSA"; got != want {
 		t.Errorf("TSACommonName() = %q, want %q", got, want)
 	}
 }
 
 func TestApplyEnvOverridesInstanceName(t *testing.T) {
 	cfg := Defaults()
-	t.Setenv("TRUSTMATE_INSTANCE_NAME", "Example Corp CA")
+	t.Setenv("TRUSTYARD_INSTANCE_NAME", "Example Corp CA")
 	ApplyEnvOverrides(&cfg)
 
 	if cfg.InstanceName != "Example Corp CA" {
@@ -263,7 +263,7 @@ func TestApplyEnvOverridesInstanceName(t *testing.T) {
 
 func TestApplyEnvOverridesTLSSANs(t *testing.T) {
 	cfg := Defaults()
-	t.Setenv("TRUSTMATE_TLS_SANS", "api.example.com, api2.example.com ,")
+	t.Setenv("TRUSTYARD_TLS_SANS", "api.example.com, api2.example.com ,")
 	ApplyEnvOverrides(&cfg)
 	want := []string{"api.example.com", "api2.example.com"}
 	if len(cfg.Server.TLSSANs) != len(want) {

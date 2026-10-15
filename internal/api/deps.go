@@ -4,13 +4,13 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/prampec/trustmate/internal/keystore"
-	"github.com/prampec/trustmate/internal/observability"
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/profiles"
-	"github.com/prampec/trustmate/internal/revocation"
-	"github.com/prampec/trustmate/internal/store"
-	"github.com/prampec/trustmate/internal/tsa"
+	"github.com/prampec/trustyard/internal/keystore"
+	"github.com/prampec/trustyard/internal/observability"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/profiles"
+	"github.com/prampec/trustyard/internal/revocation"
+	"github.com/prampec/trustyard/internal/store"
+	"github.com/prampec/trustyard/internal/tsa"
 )
 
 // Deps carries every dependency the REST handlers need. Grouping them
@@ -48,7 +48,7 @@ type Deps struct {
 
 	// Profiles is the lookup source for POST /v1/certificates and GET
 	// /v1/profiles -- built-ins plus anything loaded from
-	// TRUSTMATE_PROFILES_DIR. Nil in tests that don't exercise those
+	// TRUSTYARD_PROFILES_DIR. Nil in tests that don't exercise those
 	// routes falls back to the package-level built-ins (see profilesOf).
 	Profiles *profiles.Registry
 

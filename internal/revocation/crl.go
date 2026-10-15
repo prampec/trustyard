@@ -11,8 +11,8 @@ import (
 
 	"golang.org/x/crypto/ocsp"
 
-	"github.com/prampec/trustmate/internal/pki"
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/pki"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // CRLValidity is how long a generated CRL is considered current before

@@ -219,7 +219,7 @@ func TestLLMsTxtIncludesTSAAndACMEWhenEnabled(t *testing.T) {
 	})
 
 	for _, want := range []string{
-		"# TrustMate\n",
+		"# Trustyard\n",
 		"POST https://ca.example.com/v1/tsa",
 		"/v1/tsa/rotate",
 		"(https://ca.example.com/v1/acme/directory)",

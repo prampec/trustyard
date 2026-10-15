@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: TrustMate API
+  title: Trustyard API
   version: "1"
   summary: Self-contained Certificate Authority with CRL, OCSP, RFC 3161 TSA and ACME.
   description: |
-    TrustMate issues X.509 certificates from a root/intermediate CA it
+    Trustyard issues X.509 certificates from a root/intermediate CA it
     bootstraps itself, and optionally serves revocation (CRL, OCSP), RFC 3161
     timestamps, and RFC 8555 ACME enrollment.
 
@@ -46,7 +46,7 @@ tags:
     description: |
       RFC 8555 enrollment with mandatory External Account Binding (optional
       module, off by default). Orders use the custom identifier type
-      `trustmate-client` whose value is the subject common name, are created
+      `trustyard-client` whose value is the subject common name, are created
       directly in `ready` status, and order/authorization/certificate
       resources are plain GETs rather than POST-as-GET.
 
@@ -636,7 +636,7 @@ paths:
     post:
       tags: [acme]
       operationId: acmeNewOrder
-      summary: Create an order (one `trustmate-client` identifier)
+      summary: Create an order (one `trustyard-client` identifier)
       requestBody:
         required: true
         content:
@@ -785,29 +785,29 @@ components:
         type:
           type: string
           enum:
-            - urn:trustmate:problem:malformed-json
-            - urn:trustmate:problem:missing-field
-            - urn:trustmate:problem:invalid-parameter
-            - urn:trustmate:problem:unknown-profile
-            - urn:trustmate:problem:invalid-csr
-            - urn:trustmate:problem:invalid-role
-            - urn:trustmate:problem:unknown-revocation-reason
-            - urn:trustmate:problem:not-revocable
-            - urn:trustmate:problem:already-revoked
-            - urn:trustmate:problem:not-found
-            - urn:trustmate:problem:profile-reload-failed
-            - urn:trustmate:problem:profile-registry-unavailable
-            - urn:trustmate:problem:unsupported-media-type
-            - urn:trustmate:problem:body-unreadable
-            - urn:trustmate:problem:body-too-large
-            - urn:trustmate:problem:invalid-ocsp-request
-            - urn:trustmate:problem:invalid-timestamp-request
-            - urn:trustmate:problem:unsupported-timestamp-request
-            - urn:trustmate:problem:client-certificate-required
-            - urn:trustmate:problem:client-certificate-not-authorized
-            - urn:trustmate:problem:client-certificate-revoked
-            - urn:trustmate:problem:insufficient-role
-            - urn:trustmate:problem:internal-error
+            - urn:trustyard:problem:malformed-json
+            - urn:trustyard:problem:missing-field
+            - urn:trustyard:problem:invalid-parameter
+            - urn:trustyard:problem:unknown-profile
+            - urn:trustyard:problem:invalid-csr
+            - urn:trustyard:problem:invalid-role
+            - urn:trustyard:problem:unknown-revocation-reason
+            - urn:trustyard:problem:not-revocable
+            - urn:trustyard:problem:already-revoked
+            - urn:trustyard:problem:not-found
+            - urn:trustyard:problem:profile-reload-failed
+            - urn:trustyard:problem:profile-registry-unavailable
+            - urn:trustyard:problem:unsupported-media-type
+            - urn:trustyard:problem:body-unreadable
+            - urn:trustyard:problem:body-too-large
+            - urn:trustyard:problem:invalid-ocsp-request
+            - urn:trustyard:problem:invalid-timestamp-request
+            - urn:trustyard:problem:unsupported-timestamp-request
+            - urn:trustyard:problem:client-certificate-required
+            - urn:trustyard:problem:client-certificate-not-authorized
+            - urn:trustyard:problem:client-certificate-revoked
+            - urn:trustyard:problem:insufficient-role
+            - urn:trustyard:problem:internal-error
         title: {type: string}
         status: {type: integer}
         detail: {type: string}
@@ -898,7 +898,7 @@ components:
     ACMEIdentifier:
       type: object
       properties:
-        type: {type: string, const: trustmate-client}
+        type: {type: string, const: trustyard-client}
         value: {type: string, description: Requested subject common name.}
     ACMEOrder:
       type: object

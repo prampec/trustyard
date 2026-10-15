@@ -1,7 +1,7 @@
-// Command trustmate-management is the operator CLI for TrustMate's
+// Command trustyard-management is the operator CLI for Trustyard's
 // certificate-lifecycle REST endpoints: issue, look up, revoke, and (for
 // the TSA signing identity) rotate. A thin wrapper over the REST API,
-// sharing internal/cliclient with cmd/trustmate-admin -- see
+// sharing internal/cliclient with cmd/trustyard-admin -- see
 // docs/design.md's Phase 3 roadmap entry.
 //
 // Intermediate and root CA key rotation remain out of scope: rotating
@@ -18,8 +18,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/prampec/trustmate/internal/cliclient"
-	"github.com/prampec/trustmate/internal/version"
+	"github.com/prampec/trustyard/internal/cliclient"
+	"github.com/prampec/trustyard/internal/version"
 )
 
 func main() {
@@ -33,7 +33,7 @@ func main() {
 	case "tsa":
 		runTSA(os.Args[2:])
 	case "version", "--version", "-version":
-		fmt.Println("trustmate-management " + version.Version)
+		fmt.Println("trustyard-management " + version.Version)
 	default:
 		usage()
 		os.Exit(cliclient.ExitUsage)
@@ -41,14 +41,14 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `trustmate-management: operator CLI for TrustMate certificate operations.
+	fmt.Fprint(os.Stderr, `trustyard-management: operator CLI for Trustyard certificate operations.
 
 Usage:
-  trustmate-management certificates issue   --profile=<name> --csr=<file> [--dry-run] [flags]
-  trustmate-management certificates get     [flags] <serial>
-  trustmate-management certificates revoke  [--reason=<reason>] [flags] <serial>
-  trustmate-management tsa rotate           [flags]
-  trustmate-management version
+  trustyard-management certificates issue   --profile=<name> --csr=<file> [--dry-run] [flags]
+  trustyard-management certificates get     [flags] <serial>
+  trustyard-management certificates revoke  [--reason=<reason>] [flags] <serial>
+  trustyard-management tsa rotate           [flags]
+  trustyard-management version
 
 "certificates issue --dry-run" validates the request and prints the
 certificate the profile would produce (subject, validity, key usages,
@@ -63,8 +63,8 @@ change is restart-safe (a later restart picks up the same identity). The
 previous TSA identity is left valid and unrevoked so timestamps already
 issued under it remain verifiable; requires the admin role.
 
-Flags (all connection flags default from TRUSTMATE_CLIENT_{SERVER,CERT,KEY,CA}):
-  --server   TrustMate server base URL (default https://localhost:8080)
+Flags (all connection flags default from TRUSTYARD_CLIENT_{SERVER,CERT,KEY,CA}):
+  --server   Trustyard server base URL (default https://localhost:8080)
   --cert     client certificate PEM (role required depends on the command)
   --key      client private key PEM
   --ca       CA bundle PEM to verify the server
@@ -178,10 +178,10 @@ func printJSON(v any) {
 }
 
 func fatal(err error) {
-	cliclient.Fail("trustmate-management", err)
+	cliclient.Fail("trustyard-management", err)
 }
 
 func fatalUsage(msg string) {
-	fmt.Fprintln(os.Stderr, "trustmate-management:", msg)
+	fmt.Fprintln(os.Stderr, "trustyard-management:", msg)
 	os.Exit(cliclient.ExitUsage)
 }

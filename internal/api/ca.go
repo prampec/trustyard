@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // handleCAPem serves the latest certificate of the given kind

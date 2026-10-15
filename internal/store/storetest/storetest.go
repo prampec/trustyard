@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/store"
+	"github.com/prampec/trustyard/internal/store"
 )
 
 // Run executes the full contract suite against db, which must be freshly

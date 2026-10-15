@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prampec/trustmate/internal/profiles"
+	"github.com/prampec/trustyard/internal/profiles"
 )
 
 func genSigner(t *testing.T) *ecdsa.PrivateKey {
